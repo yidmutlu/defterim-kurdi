@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Shino in a woven scarf with kilim diamonds. Made for the iPhone's clear and tinted icons too: there only light and dark count,
+       the dark ground turns to glass and the light parts show. So: #161616 ground, big light shapes, details cut out in the ground's colour. -->
+  <rect width="512" height="512" fill="#161616"/>
+  <g transform="translate(46 4) scale(8.75)">
+    <path fill="#fcf1df" d="M9 7.500C9 5.300 11.300 4.300 12.900 5.700L19.300 11.300Q24 10.200 28.700 11.300L35.100 5.700C36.700 4.300 39 5.300 39 7.500V19.500Q42 23.500 42 28C42 37.500 34 42.500 24 42.500S6 37.500 6 28Q6 23.500 9 19.500Z"/>
+    <path fill="#3fb5b0" d="M9 7.500C9 5.300 11.300 4.300 12.900 5.700L20 11.150Q19.500 18.500 9 19.500Z"/>
+    <path fill="#161616" stroke="#161616" stroke-width=".8" stroke-linejoin="round" d="M12.200 10.600 16.600 14.500 12.200 17.800ZM35.800 10.600 31.400 14.500 35.800 17.800Z"/>
+    <path fill="none" stroke="#161616" stroke-width="2.200" stroke-linecap="round" d="M12.400 25.200q3.500-4.100 7 0M28.600 25.200q3.500-4.100 7 0"/>
+    <path fill="#161616" d="M21.800 26.600h4.400q1 0 .3.900l-1.700 2q-.8.900-1.600 0l-1.700-2q-.7-.9.300-.9z"/>
+    <path fill="none" stroke="#161616" stroke-width="1.700" stroke-linecap="round" d="M24 30q0 2.500-2.300 2.500-1.900 0-2.500-1.700M24 30q0 2.500 2.300 2.500 1.900 0 2.500-1.700"/>
+  </g>
+  <!-- the scarf round the neck -->
+  <path fill="#161616" stroke="#161616" stroke-width="30" stroke-linejoin="round" d="M100 330Q256 430 412 330Q436 342 432 374Q424 410 400 426Q256 514 112 426Q88 410 80 374Q76 342 100 330Z"/>
+  <path fill="#fcf1df" d="M100 330Q256 430 412 330Q436 342 432 374Q424 410 400 426Q256 514 112 426Q88 410 80 374Q76 342 100 330Z"/>
+  <path transform="rotate(0 256 426)" fill="#161616" d="M256 391.9L290.1 426L256 460.1L221.9 426Z"/><path transform="rotate(0 256 426)" fill="#e8743a" d="M256 404.0L278.0 426L256 448.0L234.0 426Z"/><path transform="rotate(0 256 426)" fill="#fcf1df" d="M256 417.2L264.8 426L256 434.8L247.2 426Z"/><path transform="rotate(14 177 410)" fill="#161616" d="M177 377.45L209.55 410L177 442.55L144.45 410Z"/><path transform="rotate(14 177 410)" fill="#e8743a" d="M177 389.0L198.0 410L177 431.0L156.0 410Z"/><path transform="rotate(14 177 410)" fill="#fcf1df" d="M177 401.6L185.4 410L177 418.4L168.6 410Z"/><path transform="rotate(-14 335 410)" fill="#161616" d="M335 377.45L367.55 410L335 442.55L302.45 410Z"/><path transform="rotate(-14 335 410)" fill="#e8743a" d="M335 389.0L356.0 410L335 431.0L314.0 410Z"/><path transform="rotate(-14 335 410)" fill="#fcf1df" d="M335 401.6L343.4 410L335 418.4L326.6 410Z"/><path transform="rotate(28 114 376)" fill="#161616" d="M114 353.68L136.32 376L114 398.32L91.68 376Z"/><path transform="rotate(28 114 376)" fill="#e8743a" d="M114 361.6L128.4 376L114 390.4L99.6 376Z"/><path transform="rotate(28 114 376)" fill="#fcf1df" d="M114 370.24L119.76 376L114 381.76L108.24 376Z"/><path transform="rotate(-28 398 376)" fill="#161616" d="M398 353.68L420.32 376L398 398.32L375.68 376Z"/><path transform="rotate(-28 398 376)" fill="#e8743a" d="M398 361.6L412.4 376L398 390.4L383.6 376Z"/><path transform="rotate(-28 398 376)" fill="#fcf1df" d="M398 370.24L403.76 376L398 381.76L392.24 376Z"/>
+</svg>

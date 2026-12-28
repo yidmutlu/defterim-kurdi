@@ -1,0 +1,4 @@
+Defterim Kurmancî — made by yid.
+- Lesson sounds and the downloadable voice: "berfin_renas" Kurmancî voice for Piper, by rojanu, CC BY-NC 4.0 (not for commercial use).
+  https://huggingface.co/rojanu/piper-ku-berfin-renas-medium . Changes: silence trimmed, volume evened, pitch varied per character, compressed to mp3.
+- Piper (MIT), piper-wasm phonemizer (MIT, includes espeak-ng data), onnxruntime-web 1.18.0 (MIT, Microsoft).
