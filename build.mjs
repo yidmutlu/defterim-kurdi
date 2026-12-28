@@ -37,7 +37,7 @@ const KEYS = `['ê', 'î', 'û', 'ç', 'ş']`;
 make('index.html', [
   [`const VERSION = ${FV};`, `const VERSION = ${VERSION};`],
   ['<title>Defterim</title>', '<title>Defterim Kurmancî</title>'], ['content="Defterim"', 'content="Kurmancî"'],
-  ["CLOUD_FILE = 'words.json'", "CLOUD_FILE = 'words-kurdi.json'"], ['defterim-backup-', 'defterim-kurmanci-backup-'],
+  ["'yidmutlu/defterim-data'", "'yidmutlu/defterim-kurdi-data'"], ['<b>defterim-data</b>', '<b>defterim-kurdi-data</b>'], ['defterim-backup-', 'defterim-kurmanci-backup-'],
   ['a little French notebook.', 'a little Kurmancî notebook.'], ['a little French notebook<br>', 'a little Kurmancî notebook<br>'],
   ['Search French, English or Türkçe', 'Search Kurmancî, Türkçe or English'], ['Ready-made French', 'Ready-made Kurmancî'],
   ['Hear French even on silent', 'Hear your own words too'], ['Get the built-in female voice (100 MB, once)', 'Get the built-in Kurmancî voice (115 MB, once)'],
