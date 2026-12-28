@@ -67,6 +67,8 @@ make('index.html', [
   ["show('words'); window.appReady = true;", "goTab('learn'); window.appReady = true;"], ['</style>', '#cta,#lbGo,#lbNot{display:none!important}\n</style>'],
   ['Oui Yiğit, that’s how.', 'Erê Yiğit, that’s how.'], ['On y va !', 'De em herin!'],
   [/<ol><li>A topic video[\s\S]*?<\/ol>/, '<ol><li>One stop on the trip<small>listen, then say every line aloud</small></li><li>Two sentences for real<small>say them to someone the same day</small></li><li>Listen to people<small>“Hêdî bêje” when it is too fast</small></li><li>Words<small>write down what you heard</small></li></ol>'],
+  // the cat inside the app is the one on the icon: cream, one turquoise ear, a kilim scarf
+  [/(const id = 'shino' \+ n\+\+; return )`<svg[^`]*<\/svg>`/, (_, k) => k + '`' + src('shino.svg').trim() + '`'],
   // voice: no phone speaks Kurmancî, so sounds come from the app's own files, then from the downloadable voice
   ["function useBuiltin() { return vReady && db.settings.voiceMode !== 'iphone' && window.FrVoice; }", 'function useBuiltin() { return vReady && window.FrVoice; }'],
   ['await FrVoice.synth(text, (db.settings.rate || 0.9) / 0.9)', "await FrVoice.synth(text, (db.settings.rate || 0.9) / 0.9, db.settings.voiceMode === 'iphone' ? 1 : 0)"],
