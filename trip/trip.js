@@ -168,7 +168,7 @@ window.Trip = app => {
     const b = $(`#trip [data-n="${k}"]`), done = lvl(n), shut = !done && k !== current(), x = parseFloat(b.style.left) + 36;
     const p = document.createElement('div'); p.className = 'tpop'; p.style.top = parseFloat(b.style.top) + 92 + 'px'; p.style.setProperty('--x', x + 'px');
     const go = paused && paused.n === n ? 'Continue' : n.type === 'chest' ? done ? '' : 'Open' : n.type === 'stop' ? done >= 3 ? 'Practise again' : done ? `Round ${done + 1} of 3` : 'Start' : done ? 'Play again' : 'Start';
-    p.innerHTML = `<b>${esc(n.name)}</b><p>${esc(n.goal || (done ? 'Already opened.' : 'Something nice is inside.'))}</p>${go ? `<button data-go="${k}">${shut ? 'Skip ahead to here' : go}</button>` : ''}`;
+    p.innerHTML = `<b>${n.stop || n.text ? ear_(esc(n.name), esc(n.name)) : esc(n.name)}</b><p>${esc(n.goal || (done ? 'Already opened.' : 'Something nice is inside.'))}</p>${go ? `<button data-go="${k}">${shut ? 'Skip ahead to here' : go}</button>` : ''}`;
     b.parentElement.append(p); fx.tap(); p.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
   }
   root.addEventListener('click', e => {
@@ -184,11 +184,11 @@ window.Trip = app => {
   const tok = s => cutup(s.raw), lowT = t => t[0].toLocaleLowerCase('tr') + t.slice(1), tokEn = s => { const w = s.en.split(' ').map(bare).filter(Boolean); if (!NAMES.test(w[0])) w[0] = lowT(w[0]); return w; };
   const REPLIES = C.cities.map(c => c.stops.flatMap(s => s.r));
   const kind = t => /^(erê|na)(?![a-zêîûçş])/i.test(t) ? 1 : 0; // wrong replies come from other talks; yes/no answers never compete with each other
-  // tap a French word to see what it means
+  // tap a Kurmancî word to see what it means
   const LEX = new Map(window.TRIP_WORDS.split(';').map(x => x.split('='))); for (const k in ALL) if (ALL[k].word) { const f = ALL[k].fr.toLowerCase().replace(/^(une?|des|du|de la|la|le|les) |^(de l’|l’)/, ''); if (!f.includes(' ') && !LEX.has(f)) LEX.set(f, ALL[k].en); }
   function gloss(w) { const t = bare(w).toLowerCase().replace(/[«»()]/g, ''); if (LEX.has(t)) return LEX.get(t); const m = /^(\w+’|[a-zà-ÿ]+’)(.+)$/.exec(t); return m && LEX.has(m[2]) ? (LEX.get(m[1]) ? LEX.get(m[1]).split(',')[0] + ' + ' : '') + LEX.get(m[2]) : ''; }
   const tips = fr => fr.split(' ').map(w => { const g = gloss(w); return g ? `<button class="hw" data-hw="${esc(g)}">${esc(w)}</button>` : esc(w); }).join(' ');
-  // English has one "you" and one "we": say which French one is meant, so a right answer is never marked wrong
+  // English has one "you" and one "we": say which Kurmancî one is meant, so a right answer is never marked wrong
   const which = x => { if (x.word) return ''; const f = ' ' + plain(x.raw) + ' ', e = x.en.toLowerCase(), has = r => r.test(f); return / il faut /.test(f) && /\b(you|we)\b/.test(e) ? 'il faut' : /\b(we|let’s|us|our)\b/.test(e) && has(/ on /) ? 'on' : /\bwe\b/.test(e) && has(/ nous /) ? 'nous' : has(/ (vous|votre|vos|[a-z]+-vous) /) || /^ (?!chez )[a-z]+ez /.test(f) ? 'vous' : /^ (tourne|parle|pose|souffle|dis-moi|eteins|clique|allume|attends|mets|prends|reste|regarde) /.test(f) ? 'tu' : (/\byour?\b/.test(e) || / t'| toi |-toi /.test(f)) && has(/ (tu|te|toi|ton|ta|tes|t'[a-z]+|[a-z]+-tu|[a-z]+-toi) /) ? 'tu' : ''; };
   const Q = {
     pic: (x, s) => ({ t: 'pic', x, ask: `Which one of these is “${mean(x)}”?`, opts: shuffle([x, ...some(s.w.filter(w => w.pic), 3, [x.pic], w => w.pic)]) }),
@@ -430,7 +430,7 @@ window.Trip = app => {
     const d = document.createElement('div');
     if (r[0] === '?') {
       if (L.radio) $$('#tl .lsl.veil').forEach(x => x.classList.remove('veil'));
-      L.ans = nb(r[2]); d.className = 'lsq'; d.innerHTML = `<b>${esc(nb(r[1]))}</b>${shuffle([r[2], r[3], r[4]]).map(o => `<div class="osq"><button data-sq="${esc(nb(o))}">${esc(nb(o))}</button><button data-os="${esc(nb(o))}" aria-label="Listen">${ic.ear}</button></div>`).join('')}`; list.append(d); speak('I', r[1]);
+      L.ans = nb(r[2]); d.className = 'lsq'; d.innerHTML = `<b>${esc(nb(r[1]))} <button data-os="${esc(r[1])}" class="qear" aria-label="Listen to the question">${ic.ear}</button></b>${shuffle([r[2], r[3], r[4]]).map(o => `<div class="osq"><button data-sq="${esc(nb(o))}">${esc(nb(o))}</button><button data-os="${esc(nb(o))}" aria-label="Listen">${ic.ear}</button></div>`).join('')}`; list.append(d); speak('I', r[1]);
     } else {
       d.className = 'lsl' + (L.radio ? ' veil' : ''); d.innerHTML = `<span class="lface">${A.char(r[0], '', 1)}</span><button data-sl="${L.at}"><small>${esc(C.cast[r[0]])}</small><b>${esc(nb(r[1]))}</b><i>${esc(r[2])}</i></button>`; list.append(d);
     }
@@ -440,7 +440,8 @@ window.Trip = app => {
   function answerStory(b) { if (!L.ans) return speak('I', b.dataset.sq); const ok = b.dataset.sq === L.ans, face = $$('#tl .lstory .ch').at(-1); react(face, ok); if (ok) { if (!b.closest('.lsq').querySelector('.bad')) L.right++; b.classList.add('ok'); L.ans = null; fx.good(); $('#lf [data-line]').disabled = false; } else { b.classList.add('bad'); b.disabled = true; fx.bad(); } haptic(); const me = L; setTimeout(() => { if (L === me && b.isConnected) speak('I', b.dataset.sq); }, 420); }
 
   // ---------- guidebook and passport ----------
-  const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const strong = s => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'), ear_ = (t, inner) => `<button type="button" class="hear" data-fr="${t.replace(/\*\*/g, '').replace(/…/g, '').trim()}">${inner}</button>`;
+  const rich = s => esc(s).split(/(\{.+?\})/).map(x => x[0] === '{' ? ear_(x.slice(1, -1), strong(x.slice(1, -1))) : x.replace(/\*\*(.+?)\*\*/g, (_, b) => /^-|^h$/.test(b) ? `<strong>${b}</strong>` : ear_(b, `<strong>${b}</strong>`))).join(''); // every Kurmancî piece of a tip can be heard
   function guide(ci) {
     const c = C.cities[ci];
     open(`<div class="lt"><button data-x aria-label="Close">${ic.x}</button><b>Guidebook: ${esc(c.name)}</b></div><div class="lb"><div class="lq lguide">${c.stops.map((s, i) => `<details ${i ? '' : 'open'}><summary>${i + 1}. ${esc(s.name)}<small>${esc(s.goal)}</small></summary>${s.l.slice(0, 4).map((x, j) => `<button class="lgb ${j % 2 ? 'me' : ''}" data-say="${x.id}">${ic.ear}<span><b>${esc(x.fr)}</b><small>${esc(x.en)}</small></span></button>`).join('')}<div class="ltip"><em>Tip</em>${s.tip.map(p => `<p>${rich(p)}</p>`).join('')}</div>${s.w.map(x => `<div class="lgl"><button data-say="${x.id}" aria-label="Listen">${ic.ear}</button><div><b>${esc(x.fr)}</b><span>${esc(mean(x))}</span></div>${x.word ? `<button data-add="${x.id}" aria-label="Add to my notebook">+</button>` : ''}</div>`).join('')}<button class="lgo soft" data-addall="${ci}.${i}">Add these ${s.w.length} words to my notebook</button></details>`).join('')}</div></div>`);
@@ -458,7 +459,7 @@ window.Trip = app => {
       <div class="lset"><span>Animations</span><div class="lseg">${[['1', 'On'], ['', 'Off']].map(([k, v]) => `<button data-anim="${k}" class="${!!k === !calm ? 'on' : ''}">${v}</button>`).join('')}</div></div>
       <div class="lset"><span>Sound effects</span><div class="lseg">${[['1', 'On'], ['', 'Off']].map(([k, v]) => `<button data-fx="${k}" class="${!!k === fxOn() ? 'on' : ''}">${v}</button>`).join('')}</div></div>
       <div class="lset"><span>Speaking exercises</span><div class="lseg">${[['1', 'On'], ['', 'Off']].map(([k, v]) => `<button data-mics="${k}" class="${!!k === (set().tripMic !== false) ? 'on' : ''}">${v}</button>`).join('')}</div></div><p class="lsub">You record yourself and compare with the character. Nothing is kept.</p>
-      <button class="lgo soft" data-dl>Download every city (about 9 MB)</button></div></div>`);
+      <button class="lgo soft" data-dl>Download every city (about 10 MB)</button></div></div>`);
   }
 
   function friends() {

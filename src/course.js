@@ -21,7 +21,7 @@ cheers: { good: ['Aferîn!', 'Pir baş!', 'Destxweş!'], bad: ['Hindik ma!', 'D�
 raw: [
 `# diyarbekir|Diyarbekir|A1|İlk sözler, hal hatır
 @ Merheba|Selam ver, adını söyle
-? “-im, -sin, -dir” eki ayrı yazılır: Ez Zozan **im**, navê min Baran **e**.|Kelime sesli harfle bitiyorsa araya **m** ya da **y** girer: Ez mamoste **me**, tu mamoste **yî**, ew mamoste **ye**.|**Navê min**: benim adım. **Navê te**: senin adın.
+? “-im, -sin, -dir” eki ayrı yazılır: {Ez Zozan **im**}, {navê min Baran **e**}.|Kelime sesli harfle bitiyorsa araya m ya da y girer: {Ez mamoste **me**}, {tu mamoste **yî**}, {ew mamoste **ye**}.|{Navê min}: benim adım. {Navê te}: senin adın.
 = merheba|merhaba|👋 ; sibe bi xêr|günaydın|🌅 ; êvar baş|iyi akşamlar|🌆 ; şev baş|iyi geceler|🌙 ; spas|teşekkürler|🙏 ; erê|evet|👍 ; na|hayır|👎 ; ez|ben ; tu|sen ; nav|ad, isim
 M:Merheba, navê [min] Simbêl e.|Merhaba, benim adım Simbêl.
 I:Ez [Zozan] im.|Ben Zozan’ım.
@@ -36,7 +36,7 @@ K:Ez ji [Diyarbekirê] me.|Diyarbakırlıyım.
 > K:Navê te çi ye?|Navê min Zozan e.
 > T:Tu ji ku yî?|Ez ji Diyarbekirê me.
 @ Tu çawa yî?|Hal hatır sor
-? **Tu çawa yî?** nasılsın demek. Bazı yerlerde **çer** ya da **çito** da duyarsın, **pir** yerine de **zehf**. Anlamları aynı.|**Tu çi dikî?** ne yapıyorsun demek.|Olumsuzu **ne** ile kurulur: Ez **ne** baş im, iyi değilim.
+? {Tu çawa yî?} nasılsın demek. Bazı yerlerde {çer} ya da {çito} da duyarsın, {pir} yerine de {zehf}. Anlamları aynı.|{Tu çi dikî?} ne yapıyorsun demek.|Olumsuzu {ne} ile kurulur: {Ez **ne** baş im}, iyi değilim.
 = baş|iyi|🙂 ; nexweş|hasta|🤒 ; westiyayî|yorgun|😴 ; kêfxweş|mutlu|😊 ; birçî|aç|🍽️ ; tî|susuz|🥤 ; xweş|hoş, güzel ; pir|çok ; hinekî|biraz ; çawa|nasıl
 I:Tu [çawa] yî?|Nasılsın?
 K:Ez [baş] im, spas.|İyiyim, teşekkürler.
@@ -51,7 +51,7 @@ H:Hûn [hemû] baş in?|Hepiniz iyi misiniz?
 > G:Tu çawa yî?|Ez baş im, spas.
 > L:Tu birçî yî?|Erê, ez pir birçî me.
 @ Çay û nan|Çay iste, ikram et
-? “Bir” demek için kelimenin sonuna **-ek** gelir: çay**ek**, nan**ek**. “Bir çay istiyorum” derken: Ez çay**ekê** dixwazim.|**bi** ile, **bê** -siz: bi şekir şekerli, bê şekir şekersiz.|Fiil hep sonda durur, Türkçedeki gibi.
+? “Bir” demek için kelimenin sonuna **-ek** gelir: {çay**ek**}, {nan**ek**}. “Bir çay istiyorum” derken: {Ez çay**ekê** dixwazim}.|{bi} ile, {bê} -siz: {bi şekir} şekerli, {bê şekir} şekersiz.|Fiil hep sonda durur, Türkçedeki gibi.
 = çay|çay|🍵 ; av|su|💧 ; nan|ekmek|🫓 ; qehwe|kahve|☕ ; şekir|şeker|🍬 ; şîr|süt|🥛 ; mast|yoğurt|🥣 ; penîr|peynir|🧀 ; bê|-siz, olmadan ; û|ve
 I:Ez [çayekê] dixwazim.|Bir çay istiyorum.
 G:Tu çi [dixwazî]?|Ne istiyorsun?
@@ -66,7 +66,7 @@ T:[Destê] te sax be.|Eline sağlık.
 > G:Tu çi vedixwî?|Çayekê, bi şekir.
 > C:Tu nan dixwî?|Na, spas, ez têr im.
 @ Malbat|Aileni tanıt
-? “Benim” kelimeden sonra gelir, kelime de küçük bir ek alır: erkekse **-ê** (bavê min), kadınsa **-a** (xwişka min), çoğulsa **-ên** (zarokên min).|“Dê” biraz değişir: **diya min**, annem.|Var: **heye** (bir), **hene** (birden çok). Yok: **tune**.
+? “Benim” kelimeden sonra gelir, kelime de küçük bir ek alır: erkekse **-ê**: {bav**ê** min}, kadınsa **-a**: {xwişk**a** min}, çoğulsa **-ên**: {zarok**ên** min}.|“Dê” biraz değişir: {diya min}, annem.|Var: {heye} (bir), {hene} (birden çok). Yok: {tune}.
 = dê|anne|👩 ; bav|baba|👨 ; bira|erkek kardeş|👦 ; xwişk|kız kardeş|👧 ; dapîr|nine|👵 ; bapîr|dede|👴 ; mal|ev|🏠 ; zarok|çocuk|🧒 ; kur|oğul ; keç|kız
 I:Ev [diya] min e.|Bu benim annem.
 Z:[Bavê] min li mal e.|Babam evde.
@@ -81,7 +81,7 @@ Z:[Dapîra] min pir baş e.|Ninem çok iyi.
 > G:Zarokên te hene?|Erê, du zarokên min hene.
 > R:Bavê te li ku ye?|Bavê min li mal e.
 @ Li bazarê|Fiyat sor, alışveriş yap
-? Fiyat sormak için: **Ev çend e?** Bu ne kadar?|**Bide min**: bana ver. Daha kibarı: **Ji kerema xwe**, lütfen.|Sayıdan sonra kelime değişmez: deh lîre, on lira.
+? Fiyat sormak için: {Ev çend e?} Bu ne kadar?|{Bide min}: bana ver. Daha kibarı: {Ji kerema xwe}, lütfen.|Sayıdan sonra kelime değişmez: {deh lîre}, on lira.
 = sêv|elma|🍎 ; hêk|yumurta|🥚 ; goşt|et|🥩 ; zebeş|karpuz|🍉 ; tirî|üzüm|🍇 ; pîvaz|soğan|🧅 ; pere|para|💵 ; buha|pahalı ; erzan|ucuz ; çend|kaç
 K:Ev [çend] e?|Bu ne kadar?
 G:Zebeş [deh] lîre ye.|Karpuz on lira.
@@ -96,7 +96,7 @@ L:Zebeşê Diyarbekirê [mezin] e.|Diyarbakır karpuzu büyüktür.
 > K:Zebeş çend e?|Deh lîre ye.
 > G:Tu çi dixwazî?|Kîloyek sêv bide min.
 @ Li ku ye?|Eşyaların yerini sor
-? **li ku**: nerede. **li ser**: üstünde, **li bin**: altında, **di … de**: içinde.|Yer söylerken kelimenin sonu değişir: mase, li ser mas**ê**.|**Were vir**: buraya gel. **Here wir**: oraya git.
+? {li ku}: nerede. {li ser}: üstünde, {li bin}: altında. “İçinde” iki parçadır: {di çente de}, çantanın içinde.|Yer söylerken kelimenin sonu değişir: {mase}, {li ser mas**ê**}.|{Were vir}: buraya gel. {Here wir}: oraya git.
 = mifte|anahtar|🔑 ; telefon|telefon|📱 ; kursî|sandalye|🪑 ; çente|çanta|👜 ; derî|kapı|🚪 ; mase|masa ; li ser|üstünde ; li bin|altında ; li vir|burada ; li wir|orada
 K:Mifte li [ku] ye?|Anahtar nerede?
 P:Mifte li [ser] masê ye.|Anahtar masanın üstünde.
@@ -152,7 +152,7 @@ M|Zozan dibêje: Xem nake, ez ê bidim.|Zozan diyor ki: Dert etme, ben vereceği
 M|Bi xatirê we!|Hoşça kalın!`,
 `# merdin|Mêrdîn|A1|Köy ziyareti, vatandaşı dinleme
 @ Mêvanî|Misafir ol, misafir ağırla
-? Birden çok kişiye ya da saygıyla konuşurken **hûn** ve **-in**: Kerem bik**in**, rûn**in**, wer**in**.|Tek kişiye: kerem bike, rûne, were.|Giden **bi xatirê te / we** der, kalan **oxir be** der.
+? Birden çok kişiye ya da saygıyla konuşurken {hûn} ve **-in**: {Kerem bik**in**}, {rûn**in**}, {wer**in**}.|Tek kişiye: {kerem bike}, {rûne}, {were}.|Giden {bi xatirê te} ya da {bi xatirê we} der, kalan {oxir be} der.
 = mêvan|misafir ; gund|köy|🏘️ ; cîran|komşu ; xwarin|yemek|🍲 ; kerem bike|buyur ; rûne|otur|🪑 ; were|gel ; bi xatirê te|hoşça kal|👋 ; ser çavan|başım gözüm üstüne ; têr|tok
 L:Kerem bikin, [rûnin].|Buyurun, oturun.
 G:Hûn bi xêr [hatin].|Hoş geldiniz.
@@ -167,7 +167,7 @@ R:[Oxir] be, kurê min.|Uğurlar olsun oğlum.
 > L:Hinekî din bixwe.|Na, spas, ez têr bûm.
 > R:Dîsa werin.|Ser çavan, em ê werin.
 @ Hejmar û saet|Say, saati sor
-? Saat sorarken: **Saet çend e?**|“Saat sekizde” derken: di saet heşt**an** **de**.|**îro** bugün, **sibê** yarın, **duh** dün.
+? Saat sorarken: {Saet çend e?}|“Saat sekizde” derken: {di saet heşt**an** **de**}.|{îro} bugün, {sibê} yarın, {duh} dün.
 = yek|bir ; du|iki ; sê|üç ; çar|dört ; pênc|beş ; şeş|altı ; heft|yedi ; heşt|sekiz ; neh|dokuz ; deh|on
 K:Saet [çend] e?|Saat kaç?
 H:Saet [sisê] ye.|Saat üç.
@@ -182,7 +182,7 @@ T:Çar [roj] derbas bûn.|Dört gün geçti.
 > K:Saet çend e?|Saet deh e.
 > R:Tu kengî têyî?|Ez sibê têm.
 @ Rê û cih|Yol sor, yer tarif et
-? **Tu bi ku ve diçî?** Nereye gidiyorsun?|**Ez diçim**: gidiyorum. **Ez têm**: geliyorum.|**rast** hem “sağ” hem “doğru” demek, **çep** sol.
+? {Tu bi ku ve diçî?} Nereye gidiyorsun?|{Ez diçim}: gidiyorum. {Ez têm}: geliyorum.|{rast} hem “sağ” hem “doğru” demek, {çep} sol.
 = rê|yol|🛣️ ; bajar|şehir|🏙️ ; çem|nehir|🏞️ ; çiya|dağ|⛰️ ; dibistan|okul|🏫 ; nexweşxane|hastane|🏥 ; rast|sağ, doğru ; çep|sol ; nêzîk|yakın ; dûr|uzak
 K:Tu bi ku ve [diçî]?|Nereye gidiyorsun?
 I:Ez diçim [gund].|Köye gidiyorum.
@@ -197,7 +197,7 @@ Z:Çiya pir [bilind] e.|Dağ çok yüksek.
 > K:Tu bi ku ve diçî?|Ez diçim nexweşxaneyê.
 > T:Gundê we dûr e?|Na, pir nêzîk e.
 @ Derdê te çi ye?|Vatandaşı dinle, yardım et
-? **Derdê te çi ye?** samimi, **Hûn çi dixwazin?** daha resmî.|**Min fêm kir**: anladım. **Min fêm nekir**: anlamadım.|**Hêdî bêje**: yavaş söyle. İşini çok kolaylaştırır.
+? {Derdê te çi ye?} samimi, {Hûn çi dixwazin?} daha resmî.|{Min fêm kir}: anladım. {Min fêm nekir}: anlamadım.|{Hêdî bêje}: yavaş söyle. İşini çok kolaylaştırır.
 = alîkarî|yardım|🤝 ; kaxez|kâğıt|📄 ; binivîse|yaz|✍️ ; guh bide|dinle|👂 ; derd|dert ; kar|iş ; pirsgirêk|sorun ; mixtar|muhtar ; qeymeqam|kaymakam ; bêje|söyle
 H:Derdê te [çi] ye?|Derdin ne?
 I:Ez dikarim [alîkariya] te bikim.|Sana yardım edebilirim.
@@ -212,7 +212,7 @@ H:Em ê lê [binêrin].|Ona bakacağız.
 > H:Derdê te çi ye?|Rêya gundê me xirab e.
 > K:Tu kurmancî dizanî?|Erê, hinekî dizanim.
 @ Tenduristî|Hastalığı sor, geçmiş olsun de
-? **… min diêşe**: … ağrıyor. Serê min diêşe, başım ağrıyor.|**Kuderê te diêşe?** Neren ağrıyor?|**Bila derbasî be**: geçmiş olsun.
+? “Ağrıyor” sona gelir: {Serê min diêşe}, başım ağrıyor. {Zikê min diêşe}, karnım ağrıyor.|{Kuderê te diêşe?} Neren ağrıyor?|{Bila derbasî be}: geçmiş olsun.
 = çav|göz|👁️ ; dest|el|✋ ; dil|kalp|❤️ ; diran|diş|🦷 ; derman|ilaç|💊 ; bijîşk|doktor|🩺 ; ser|baş (vücut) ; zik|karın ; pişt|sırt ; êş|ağrı
 R:Serê min [diêşe].|Başım ağrıyor.
 L:Kurê min [nexweş] e.|Oğlum hasta.
@@ -227,7 +227,7 @@ C:Pir [avê] vexwe.|Çok su iç.
 > L:Kuderê te diêşe?|Serê min diêşe.
 > R:Ez nexweş im.|Bila derbasî be.
 @ Şîn û şahî|Taziyede ve düğünde söylenenler
-? Taziyede: **Serê we sax be.** Ardından: **Xwedê rehma xwe lê bike.**|Düğünde ve bayramda: **… pîroz be.** Dawet pîroz be, cejna we pîroz be.|Teşekkür yerine çok söylenen: **Xwedê ji te razî be.**
+? Taziyede: {Serê we sax be.} Ardından: {Xwedê rehma xwe lê bike.}|Kutlarken sona **pîroz be** gelir: {Dawet pîroz be}, {cejna we pîroz be}.|Teşekkür yerine çok söylenen: {Xwedê ji te razî be.}
 = dawet|düğün|💒 ; cejn|bayram|🎉 ; bûk|gelin|👰 ; zava|damat|🤵 ; dua|dua|🤲 ; şîn|yas, taziye ; pîroz|kutlu ; Xwedê|Allah ; stran|şarkı ; xem|dert, üzüntü
 H:Serê we [sax] be.|Başınız sağ olsun.
 R:Xwedê [rehma] xwe lê bike.|Allah rahmet eylesin.
@@ -278,7 +278,7 @@ M|Dengbêj Reşo stranan dibêje û Nazê xwarinê çêdike.|Dengbêj Reşo şar
 M|Ez jî têm, ji ber ku xwarin heye!|Ben de geliyorum, çünkü yemek var!`,
 `# wan|Wan|A2|Dün, yarın ve koyu sohbet
 @ Duh|Nereye gittin, ne zaman geldin
-? Gitmek, gelmek, kalmak gibi fiillerde geçmiş zaman kolay: ez çû**m**, tu çû**yî**, ew çû, em çû**n**.|Olumsuzu başa **ne-** alır: hat, **ne**hat.|**bûm** idim, **bû** idi: Zivistan sar bû.
+? Gitmek, gelmek, kalmak gibi fiillerde geçmiş zaman kolay: {ez çû**m**}, {tu çû**yî**}, {ew çû}, {em çû**n**}.|Olumsuzu başa “ne-” alır: {hat}, {**ne**hat}.|{bûm} idim, {bû} idi: {Zivistan sar bû}.
 = zivistan|kış|❄️ ; bihar|ilkbahar|🌸 ; havîn|yaz mevsimi|☀️ ; payîz|sonbahar|🍂 ; berf|kar|🌨️ ; duh|dün ; îro|bugün ; par|geçen yıl ; çûm|gittim ; hatim|geldim
 K:Ez duh [çûm] Wanê.|Dün Van’a gittim.
 I:Tu kengî [hatî]?|Ne zaman geldin?
@@ -293,7 +293,7 @@ H:Dersa me [qediya].|Dersimiz bitti.
 > K:Tu duh çûyî ku?|Ez çûm Wanê.
 > I:Tu kengî hatî?|Ez îro hatim.
 @ Min got|Ne dedin, ne yaptın
-? Bir şey yaptığın fiillerde geçmişte **ez** değil **min** dersin: **Min** got, **min** xwar, **min** dît.|**te** sen, **wî** o (erkek), **wê** o (kadın), **me** biz, **we** siz.|Fiil yapılana uyar: Min tu dît**î**, seni gördüm.
+? Bir şey yaptığın fiillerde geçmişte {ez} değil {min} dersin: {**Min** got}, {**min** xwar}, {**min** dît}.|{te} sen, {wî} o (erkek), {wê} o (kadın), {me} biz, {we} siz.|Fiil yapılana uyar: {Min tu dît**î**}, seni gördüm.
 = got|dedi ; dît|gördü|👀 ; kir|yaptı ; xwar|yedi|🍽️ ; kirî|satın aldı|🛒 ; nivîsî|yazdı|✍️ ; min|ben (geçmişte) ; te|sen (geçmişte) ; me|biz (geçmişte) ; we|siz (geçmişte)
 I:Min [got] na.|Hayır dedim.
 K:Te [çi] got?|Ne dedin?
@@ -308,7 +308,7 @@ Z:Min tu [nedîtî].|Seni görmedim.
 > K:Te çi kirî?|Min zebeşek kirî.
 > H:Te nan xwar?|Erê, min xwar.
 @ Sibê|Plan yap, söz ver
-? Gelecek zaman **ê** ile kurulur: Ez **ê** bêm, geleceğim. Tu **yê** bêyî, geleceksin.|**Divê**: gerek. Divê ez herim, gitmem gerek.|İstemekten sonra fiil **bi-** alır: Ez dixwazim **bi**lîzim.
+? Gelecek zaman **ê** ile kurulur: {Ez **ê** bêm}, geleceğim. {Tu **yê** bêyî}, geleceksin.|{Divê}: gerek. {Divê ez herim}, gitmem gerek.|İstemekten sonra fiil “bi-” alır: {Ez dixwazim **bi**lîzim}.
 = sibê|yarın ; paşê|sonra ; niha|şimdi ; zû|erken ; dereng|geç ; hefte|hafta ; meh|ay|🌙 ; sal|yıl ; divê|gerek ; belkî|belki
 I:Ez ê sibê [bêm].|Yarın geleceğim.
 K:Em ê paşê [biaxivin].|Sonra konuşacağız.
@@ -323,7 +323,7 @@ N:Em ê [herin] golê.|Göle gideceğiz.
 > L:Tu yê kengî bêyî?|Ez ê sibê bêm.
 > P:Tu dixwazî çi bikî?|Ez dixwazim herim golê.
 @ Zevî û heywan|Tarladan, hayvandan konuş
-? “Kaç ineğiniz var?” sorusu köyde sohbet açar: **Çend çêlekên we hene?**|**îsal** bu yıl, **par** geçen yıl.|Sevmek **ji** ister: Ez **ji** hespan hez dikim.
+? “Kaç ineğiniz var?” sorusu köyde sohbet açar: {Çend çêlekên we hene?}|{îsal} bu yıl, {par} geçen yıl.|Sevmek {ji} ister: {Ez **ji** hespan hez dikim}.
 = zevî|tarla|🌾 ; pez|koyun|🐑 ; çêlek|inek|🐄 ; hesp|at|🐴 ; mirîşk|tavuk|🐔 ; kûçik|köpek|🐕 ; pisîk|kedi|🐈 ; dar|ağaç|🌳 ; baran|yağmur|🌧️ ; genim|buğday
 G:Genimê me îsal [baş] e.|Buğdayımız bu yıl iyi.
 R:Çend [çêlekên] we hene?|Kaç ineğiniz var?
@@ -338,7 +338,7 @@ H:Di bin [darê] de rûne.|Ağacın altında otur.
 > R:Çend pezên we hene?|Bîst pezên me hene.
 > P:Genimê we çawa ye?|Îsal baş e.
 @ Ez difikirim|Fikrini söyle
-? **Ez difikirim ku …**: … diye düşünüyorum.|**ji ber ku** çünkü, **lê** ama, **heke** eğer, **jî** de, da.|Bilmiyorum: **Ez nizanim**. İstemiyorum: **Ez naxwazim**.
+? {Ez difikirim ku}: diye düşünüyorum. {Ez difikirim ku rast e}, bence doğru.|{ji ber ku} çünkü, {lê} ama, {heke} eğer, {jî} de, da.|Bilmiyorum: {Ez nizanim}. İstemiyorum: {Ez naxwazim}.
 = hez dikim|seviyorum|❤️ ; dizanim|biliyorum ; difikirim|düşünüyorum|💭 ; bawer dikim|inanıyorum ; dixwazim|istiyorum ; dikarim|yapabilirim|💪 ; ji ber ku|çünkü ; lê|ama ; heke|eğer ; jî|de, da
 I:Ez ji te [hez] dikim.|Seni seviyorum.
 T:Ez ji [stranan] hez dikim.|Şarkıları seviyorum.
@@ -353,7 +353,7 @@ M:Ez [dikarim] alîkariyê bikim.|Yardım edebilirim.
 > T:Tu ji stranan hez dikî?|Erê, ez pir hez dikim.
 > K:Tu çi difikirî?|Ez difikirim ku tu rast dibêjî.
 @ Civîn|Toplantıda halkla konuş
-? **Em** ile konuşmak yakınlık kurar: **Em ê bi hev re bikin**, birlikte yapacağız.|**Ez soz didim te**: sana söz veriyorum. Tutabileceğin şey için söyle.|**Xwedê quwetê bide we**: kolay gelsin.
+? {Em} ile konuşmak yakınlık kurar: {Em ê bi hev re bikin}, birlikte yapacağız.|{Ez soz didim te}: sana söz veriyorum. Tutabileceğin şey için söyle.|{Xwedê quwetê bide we}: kolay gelsin.
 = civîn|toplantı|👥 ; pirs|soru|❓ ; bersiv|cevap|💬 ; dewlet|devlet|🏛️ ; xizmet|hizmet ; gel|halk ; biryar|karar ; soz|söz, vaat ; bi hev re|birlikte ; xebat|çalışma
 H:Em ji bo [xizmetê] li vir in.|Hizmet için buradayız.
 I:[Kî] dixwaze biaxive?|Kim konuşmak istiyor?

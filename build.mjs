@@ -23,6 +23,7 @@ function make(file, list) {
     if (!hit) { if (must) errors.push(`${file}: not found: ${String(from).slice(0, 110)}`); continue; }
     s = typeof from === 'string' ? s.split(from).join(to) : s.replace(from, to);
   }
+  if (/^(index\.html|learn\.js|trip\/trip\.js)$/.test(file)) s = s.replace(/\bFrench\b/g, 'Kurmancî');
   put(file, s); return s;
 }
 
@@ -42,7 +43,7 @@ make('index.html', [
   ['Search French, English or Türkçe', 'Search Kurmancî, Türkçe or English'], ['Ready-made French', 'Ready-made Kurmancî'],
   ['Hear French even on silent', 'Hear your own words too'], ['Get the built-in female voice (100 MB, once)', 'Get the built-in Kurmancî voice (115 MB, once)'],
   ['<label class="field">French</label>', '<label class="field">Kurmancî</label>'], ['placeholder="avoir l’air"', 'placeholder="Çi dikî?"'],
-  ['placeholder="to look, to seem"', 'placeholder="What are you doing?"'], ['placeholder="gibi görünmek"', 'placeholder="Ne yapıyorsun?"'],
+  ['placeholder="to look, to seem"', 'placeholder="What are you doing?"'], [/placeholder="Il a l.air fatigué\."/, 'placeholder="Tu çi dikî, bira?"'], ['masculine, informal, tip', 'who says it, where you heard it'], ['placeholder="gibi görünmek"', 'placeholder="Ne yapıyorsun?"'],
   ['<b>french = english = türkçe</b>', '<b>kurmancî = türkçe</b>'], ['Türkçe is optional: <i>french = english</i> also works.', 'With English too: <i>kurmancî = english = türkçe</i>.'],
   [/placeholder="avoir besoin de = [^"]*"/, 'placeholder="Ser çavan = Başım gözüm üstüne&#10;Destê te sax be = Eline sağlık"'],
   ["en = (m[1] || '').trim(), tr = m.slice(2).join(', ').trim()", "en = m.length > 2 ? m[1].trim() : '', tr = (m.length > 2 ? m.slice(2).join(', ') : m[1]).trim()"],
@@ -57,7 +58,7 @@ make('index.html', [
 ];`],
   ["db.settings.qLang || 'en'", "db.settings.qLang || 'tr'"],
   ['<button data-l="en" class="on">🇬🇧 English</button><button data-l="tr">🇹🇷 Türkçe</button>', '<button data-l="tr" class="on">🇹🇷 Türkçe</button><button data-l="en">🇬🇧 English</button>'],
-  ['<span id="hello">Bonjour</span>', '<span id="hello">Merheba</span>'],
+  ['data-fr="Bonjour">Bonjour</button>', 'data-fr="Merheba">Merheba</button>'],
   ["h >= 5 && h < 18 ? 'Bonjour' : 'Bonsoir'", "h >= 5 && h < 12 ? 'Sibe bi xêr' : h >= 12 && h < 18 ? 'Merheba' : 'Êvar baş'"],
   ["'Bravo !' : p >= .6 ? 'Pas mal !' : 'Courage !'", "'Aferîn!' : p >= .6 ? 'Baş e!' : 'Dîsa biceribîne!'"], ['À demain !', 'Heta sibê!'],
   ['🇫🇷 French', 'Kurmancî'], ['French<small>then 🇬🇧 English + 🇹🇷 Türkçe</small>', 'Kurmancî<small>then the meaning</small>'], ['then French', 'then Kurmancî'],
@@ -65,14 +66,16 @@ make('index.html', [
   // no flashcards here: Kurmancî is for talking, so the app opens on the lessons and the notebook only keeps words
   [/(<span class="ind" id="ind"><\/span>\n)(  <button data-tab="words") class="on"(>.*?<\/button>\n)  <button data-tab="practice">.*?<\/button>\n(  <button data-tab="learn">.*?<\/button>\n)/, '$1$4$2$3'],
   ["show('words'); window.appReady = true;", "goTab('learn'); window.appReady = true;"], ['</style>', '#cta,#lbGo,#lbNot{display:none!important}\n</style>'],
-  ['Oui Yiğit, that’s how.', 'Erê Yiğit, that’s how.'], ['On y va !', 'De em herin!'],
+  ['data-fr="Oui, Yiit.">Oui Yiğit', 'data-fr="Erê, Yiyit.">Erê Yiğit'], ['On y va !', 'De em herin!'],
   [/<ol><li>A topic video[\s\S]*?<\/ol>/, '<ol><li>One stop on the trip<small>listen, then say every line aloud</small></li><li>Two sentences for real<small>say them to someone the same day</small></li><li>Listen to people<small>“Hêdî bêje” when it is too fast</small></li><li>Words<small>write down what you heard</small></li></ol>'],
   // the cat inside the app is the one on the icon: cream, one turquoise ear, a kilim scarf
   [/(const id = 'shino' \+ n\+\+; return )`<svg[^`]*<\/svg>`/, (_, k) => k + '`' + src('shino.svg').trim() + '`'],
+  ["/ !$/.test(title) ? hear(title)", "/!$/.test(title) ? hear(title)"], [/<br><small>Spelling help made from Lexique[^<]*<\/small>/, ''],
+  ['function playMe() { if (!me) return;', 'function playMe() { if (!me) return; trip.quiet();'],
   // voice: no phone speaks Kurmancî, so sounds come from the app's own files, then from the downloadable voice
   ["function useBuiltin() { return vReady && db.settings.voiceMode !== 'iphone' && window.FrVoice; }", 'function useBuiltin() { return vReady && window.FrVoice; }'],
-  ['await FrVoice.synth(text, (db.settings.rate || 0.9) / 0.9)', "await FrVoice.synth(text, (db.settings.rate || 0.9) / 0.9, db.settings.voiceMode === 'iphone' ? 1 : 0)"],
-  ['  unlockAudio(); primeVoiceEl();\n  if (useBuiltin())', "  unlockAudio(); primeVoiceEl(); trip.quiet();\n  if (voiceEl && voicePrimed && voiceEl.dataset.url) voiceEl.pause();\n  if (trip.sayFile(text, (db.settings.rate || 0.9) / 0.9)) { voiceTok++; return; }\n  if (useBuiltin())"],
+  ['await FrVoice.synth(text, speed() / 0.9)', "await FrVoice.synth(text, speed() / 0.9, db.settings.voiceMode === 'iphone' ? 1 : 0)"],
+  ['  unlockAudio(); primeVoiceEl();\n  if (useBuiltin())', "  unlockAudio(); primeVoiceEl(); trip.quiet();\n  if (voiceEl && voicePrimed && voiceEl.dataset.url) voiceEl.pause();\n  if (trip.sayFile(text, speed() / 0.9)) { voiceTok++; return; }\n  if (useBuiltin())"],
   ["  if (!('speechSynthesis' in window) || !text) return;\n  unlockAudio();", "  if (text) toast(vReady ? 'The voice did not work, try again' : 'To hear your own words, get the voice in Settings');\n  return;"],
   ['<button data-m="builtin">🎧 Built-in (female)</button><button data-m="iphone">📱 iPhone voice</button>', '<button data-m="builtin">Berfin (female)</button><button data-m="iphone">Renas (male)</button>'],
   ["$('#iphoneVoice').hidden = vReady && m === 'builtin';", "$('#iphoneVoice').hidden = true;"], ["if (vReady && m === 'builtin')", 'if (vReady)'],
@@ -86,7 +89,7 @@ make('index.html', [
 make('learn.js', [
   ['Say it in French', 'Say it in Kurmancî'], ['Write it in French', 'Write it in Kurmancî'], [/const SECTIONS = \{[^}]*\};/, 'const SECTIONS = {};'],
   [/\['é', 'è', [^\]]*\]/, KEYS], [/  \/\/ -+ verbs in every tense[\s\S]*?(?=  function start\(u)/, () => src('verbs.js')],
-  ['verbs: 6', 'verbs: 4'], ['Math.min(done(u), 5)', 'Math.min(done(u), 3)'], ['// French keeps', '// keeps'],
+  ['verbs: 6', 'verbs: 4'], ['Math.min(done(u), 5)', 'Math.min(done(u), 3)'], ['// French keeps', '// keeps'], ['[0, 2, 3, 4, 5].flatMap(t => forms(v, t)), pp]', "[0, 1, 2, 3].flatMap(t => forms(v, t)), ...pp.split(',')]"],
   ["s.replace('___', w).replace('’ ', '’')", "s.replace('___', w).replace(/ ?\\(.*?\\)/, '')"],
   ["'Bravo !' : p >= .6 ? 'Pas mal !' : 'Courage !'", "'Aferîn!' : p >= .6 ? 'Baş e!' : 'Dîsa biceribîne!'"],
 ]);
@@ -120,14 +123,14 @@ make('trip/art.js', []); make('trip/trip.css', []);
 for (const f of git('ls-tree', '-r', '--name-only', REF).toString().split('\n')) // the rest is the same in both apps
   if (/^(fonts|trip\/font)\//.test(f) || /^voice\/(ort|piper)/.test(f)) { const p = join(HERE, f); mkdirSync(dirname(p), { recursive: true }); if (!existsSync(p)) writeFileSync(p, git('show', `${REF}:${f}`)); }
 
-put('lessons.js', src('lessons.js')); put('trip/course.js', src('course.js'));
+put('lessons.js', src('lessons.js')); put('spell.js', src('spell.js')); put('trip/course.js', src('course.js'));
 put('trip/words.js', '// Meanings shown when a word is tapped.\nwindow.TRIP_WORDS = ' + JSON.stringify(src('words.txt').trim().split(';').map(x => x.trim()).join(';')) + ';\n');
 put('version.json', `{ "version": ${VERSION} }\n`);
 if (!existsSync(join(HERE, 'trip/sounds.js')) || /w\|bonjour/.test(readFileSync(join(HERE, 'trip/sounds.js'), 'utf8'))) put('trip/sounds.js', 'window.TRIP_SOUNDS={};\n');
 if (existsSync(join(HERE, 'src/audio-mb.txt'))) put('trip/trip.js', readFileSync(join(HERE, 'trip/trip.js'), 'utf8').replace('__MB__', src('audio-mb.txt').trim()));
 
 for (const f of ['index.html', 'learn.js', 'trip/trip.js', 'manifest.json']) readFileSync(join(HERE, f), 'utf8').split('\n').forEach((l, i) => {
-  const m = /.{0,40}(French|Bonjour|\bOui\b|On y va|Bravo !|🇫🇷|voudrais|Annecy).{0,40}/.exec(l); if (m && !/^\s*\/\//.test(l) && !/renderVoices|voiceHelp|No French voice|Spoken Content/.test(l)) errors.push(`${f}:${i + 1}: French left: ${m[0]}`);
+  const m = /.{0,40}(French|Bonjour|\bOui\b|On y va|fatigué|Il a l|Bravo !|🇫🇷|voudrais|Annecy).{0,40}/.exec(l); if (m && !/^\s*\/\//.test(l) && !/renderVoices|voiceHelp|No French voice|Spoken Content/.test(l)) errors.push(`${f}:${i + 1}: French left: ${m[0]}`);
 });
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`Defterim Kurmancî ${VERSION}, from Defterim ${FV} (${git('rev-parse', '--short', REF).toString().trim()})`);

@@ -312,53 +312,53 @@ dan|vermek|didim,didî,dide,didin,didin|da|t`],
 ],
 grammar: [
 ['Harfler ve okunuş', `Kurmancî yazıldığı gibi okunur. Türkçeden farklı harfler şunlar:
-ê kapalı ve uzun e: sêv, elma. î uzun i: şîr, süt. û uzun u: dûr, uzak.
-i Türkçedeki ı’ya yakın ve kısadır: min, bin, dil.
-x boğazdan gelen h’dir: xwişk, xal. q boğazdan gelen k’dir: qehwe. w dudaktan çıkar: were, ew.`, `___ (elma)|sêv|sev|siv
+ê kapalı ve uzun e: {sêv}, elma. î uzun i: {şîr}, süt. û uzun u: {dûr}, uzak.
+i Türkçedeki ı’ya yakın ve kısadır: {min}, {bin}, {dil}.
+x boğazdan gelen h’dir: {xwişk}, {xal}. q boğazdan gelen k’dir: {qehwe}. w dudaktan çıkar: {were}, {ew}.`, `___ (elma)|sêv|sev|siv
 ___ (kahve)|qehwe|kehwe|xehwe
 ___ (uzak)|dûr|dur|dir
 ___ (dayı)|xal|hal|qal`],
 ['Ben iyiyim: im, î, e, in', `Türkçedeki -im, -sin, -dir ayrı bir kelimedir ve sona gelir.
-Ez baş im. Tu baş î. Ew baş e. Em baş in. Hûn baş in.
-Kelime sesli harfle bitiyorsa: Ez birçî me. Tu birçî yî. Ew birçî ye. Em birçî ne.
-Olumsuzu “ne” ile yapılır: Ez ne baş im.`, `Ez baş ___.|im|e|î
+{Ez baş im}. {Tu baş î}. {Ew baş e}. {Em baş in}. {Hûn baş in}.
+Kelime sesli harfle bitiyorsa: {Ez birçî me}. {Tu birçî yî}. {Ew birçî ye}. {Em birçî ne}.
+Olumsuzu “ne” ile yapılır: {Ez ne baş im}.`, `Ez baş ___.|im|e|î
 Tu çawa ___?|yî|ye|me
 Em baş ___.|in|im|e
 Ez birçî ___.|me|ye|ne
 Ew nexweş ___.|e|im|in`],
-['Benim babam, benim kız kardeşim', `Sahip olan sonra gelir: bavê min, babam.
-Erkek kelimeler -ê alır: bavê min, birayê min, gundê min.
-Kadın kelimeler -a alır: xwişka min, mala min, keça min.
-Çoğullar -ên alır: zarokên min, cîranên min.
+['Benim babam, benim kız kardeşim', `Sahip olan sonra gelir: {bavê min}, babam.
+Erkek kelimeler -ê alır: {bavê min}, {birayê min}, {gundê min}.
+Kadın kelimeler -a alır: {xwişka min}, {mala min}, {keça min}.
+Çoğullar -ên alır: {zarokên min}, {cîranên min}.
 Hangi kelimenin hangisi olduğunu ezberlemek gerekir. İnsanlarda zaten bellidir.`, `bav___ min|ê|a|ên
 xwişk___ min|a|ê|ên
 du zarok___ min|ên|ê|a
 mal___ me|a|ê|ên
 kur___ te|ê|a|ên`],
-['Var ve yok', `Var: tek şey için heye, birden çok için hene.
-Yok: tune ya da tune ye.
-Xwişkeke min heye. Bir kız kardeşim var. Du birayên min hene. İki erkek kardeşim var.
-Avê gundê me tune ye değil, ava gundê me tune ye. Çünkü av kadın kelimedir.`, `Du zarokên min ___.|hene|heye|tune
+['Var ve yok', `Var: tek şey için {heye}, birden çok için {hene}.
+Yok: {tune} ya da {tune ye}.
+{Xwişkeke min heye}, bir kız kardeşim var. {Du birayên min hene}, iki erkek kardeşim var.
+{Av} kadın kelimedir, o yüzden: {Ava gundê me tune ye}, köyümüzün suyu yok.`, `Du zarokên min ___.|hene|heye|tune
 Pirsgirêkek ___.|heye|hene|in
 Perê min ___ ye.|tune|heye|hene`],
-['Şimdiki zaman', `Fiilin başına di- gelir, sonu kişiye göre değişir: ez dikim, tu dikî, ew dike, em dikin.
-Olumsuzda di- yerine na- gelir: ez nakim, tu nakî.
-Bilmemek farklıdır: ez nizanim.`, `Ez çayê ve___.|dixwim|dixwî|dixwe
+['Şimdiki zaman', `Fiilin başına di- gelir, sonu kişiye göre değişir: {ez dikim}, {tu dikî}, {ew dike}, {em dikin}.
+Olumsuzda di- yerine na- gelir: {ez nakim}, {tu nakî}.
+Bilmemek farklıdır: {ez nizanim}.`, `Ez çayê ve___.|dixwim|dixwî|dixwe
 Tu çi ___?|dikî|dikim|dike
 Em ___ gund.|diçin|diçim|diçe
 Ez vê ___. (yapmıyorum)|nakim|dikim|nake
 Ez ___. (bilmiyorum)|nizanim|nakim|naxwazim`],
-['Geçmiş zaman: ez mi, min mi?', `Gitmek, gelmek, oturmak gibi fiillerde: ez çûm, ez hatim, ez rûniştim.
-Bir şey yaptığın fiillerde ez yerine min: min got, min xwar, min dît.
-Kişiler: min, te, wî (erkek), wê (kadın), me, we, wan.
-Olumsuzu ne- ile: min negot, ez neçûm.`, `___ nan xwar.|Min|Ez|Em
+['Geçmiş zaman: ez mi, min mi?', `Gitmek, gelmek, oturmak gibi fiillerde: {ez çûm}, {ez hatim}, {ez rûniştim}.
+Bir şey yaptığın fiillerde ez yerine min: {min got}, {min xwar}, {min dît}.
+Kişiler: {min}, {te}, {wî} (erkek), {wê} (kadın), {me}, {we}, {wan}.
+Olumsuzu ne- ile: {min negot}, {ez neçûm}.`, `___ nan xwar.|Min|Ez|Em
 ___ çûm gund.|Ez|Min|Te
 ___ çi got?|Te|Tu|Ez
 Ez duh ___. (gelmedim)|nehatim|hatim|nayêm`],
-['Gelecek zaman', `Kişiden sonra ê gelir, fiil bi- ile başlar: Ez ê bikim, yapacağım.
-Tu yê bikî, ew ê bike, em ê bikin, hûn ê bikin.
-Gelmek ve gitmek kısadır: Ez ê bêm, geleceğim. Ez ê herim, gideceğim.
-Olumsuz: Ez ê nekim, yapmayacağım. Ez ê neyêm, gelmeyeceğim.`, `Ez ___ sibê bêm.|ê|e|î
+['Gelecek zaman', `Kişiden sonra ê gelir, fiil bi- ile başlar: {Ez ê bikim}, yapacağım.
+{Tu yê bikî}, {ew ê bike}, {em ê bikin}, {hûn ê bikin}.
+Gelmek ve gitmek kısadır: {Ez ê bêm}, geleceğim. {Ez ê herim}, gideceğim.
+Olumsuz: {Ez ê nekim}, yapmayacağım. {Ez ê neyêm}, gelmeyeceğim.`, `Ez ___ sibê bêm.|ê|e|î
 Tu ___ kengî bêyî?|yê|ye|yî
 Em ê alîkariyê ___.|bikin|dikin|kirin
 Ez ê ___. (gideceğim)|herim|diçim|çûm`],

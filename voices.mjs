@@ -24,6 +24,11 @@ function texts() {
   const TENSE = new Function('src', src('verbs.js') + ';return { forms, person, DID, WHO };')();
   for (const [, t] of L.verbs) for (const l of t.split('\n')) { const [inf, en, f, pp, aux] = l.split('|'), w = { inf, en, f: f.split(','), pp, aux }; for (const t of [0, 1, 2, 3]) TENSE.forms(w, t).forEach((x, i) => add('I', TENSE.person(w, t, i) + x, '09')); }
   for (const s of rd('index.html').match(/const SEED = \[[\s\S]*?\n\];/)[0].matchAll(/\['([^']+)', '',/g)) add('I', s[1], '09');
+  // everything else that can be tapped and heard: tips, notes, titles, greetings
+  const tap = t => { t = t.replace(/\*\*/g, '').replace(/…/g, '').trim(); /[ .!?]/.test(t) ? add('I', t, '09') : add('w', t, '00'); }, braces = t => { for (const m of t.matchAll(/\{(.+?)\}/g)) tap(m[1]); };
+  for (const raw of C.raw) for (const l of raw.split('\n')) { if (l.startsWith('? ')) { braces(l); for (const m of l.replace(/\{.+?\}/g, '').matchAll(/\*\*(.+?)\*\*/g)) if (!/^-/.test(m[1])) tap(m[1]); } if (/^(@|##) /.test(l)) tap(l.startsWith('@') ? l.slice(2).split('|')[0] : l.split('|')[1]); }
+  for (const [, t] of L.grammar) braces(t);
+  for (const t of ['Merheba', 'Sibe bi xêr', 'Êvar baş', 'Erê, Yiyit.', 'De em herin!', 'Aferîn!', 'Baş e!', 'Dîsa biceribîne!', 'Heta sibê!', 'Ez çayekê dixwazim.', 'Merheba! Tu çawa yî?', 'Tu çi dikî, bira?', 'Merheba, tu çawa yî?', 'Ser çavan, ez ê bêm.', 'Çay pir xweş e, destê te sax be.']) tap(t);
   return [...out.values()].map(x => ({ ...x, name: createHash('sha1').update([WHO[x.v], SPEED, x.t].join('|')).digest('hex').slice(0, 10) }));
 }
 const src = f => rd('src/' + f);
