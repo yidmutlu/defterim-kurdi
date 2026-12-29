@@ -8,9 +8,12 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { homedir } from 'node:os';
 
-const HERE = dirname(fileURLToPath(import.meta.url)), FROM = join(HERE, '..', 'defterim'), BASE = join(HERE, 'src/base.txt'),
+const HERE = dirname(fileURLToPath(import.meta.url)), FROM = [process.env.DEFTERIM, join(HERE, '..', 'defterim'), join(homedir(), 'Desktop', 'defterim')].find(p => p && existsSync(join(p, '.git'))), // the French app: beside this folder, or on the desktop
+  BASE = join(HERE, 'src/base.txt'),
   REF = process.argv[2] === 'new' ? 'origin/main' : process.argv[2] || readFileSync(BASE, 'utf8').trim();
+if (!FROM) { console.error('The French Defterim was not found. Put it beside this folder, or name its folder in DEFTERIM.'); process.exit(1); }
 const git = (...a) => execFileSync('git', ['-C', FROM, ...a], { maxBuffer: 1 << 28 });
 const VERSION = JSON.parse(readFileSync(join(HERE, 'src/version.json'), 'utf8')).version;
 const FV = JSON.parse(git('show', `${REF}:version.json`)).version;

@@ -11,7 +11,7 @@ Diyarbekir, Mêrdîn ve Wan yolculuğuyla Kurmancî öğreten küçük uygulama.
 
 ## Bakım
 
-Elle yazılan her şey `src/` içindedir, gerisi üretilir. Gerekenler: Node, git, ffmpeg. Fransızca uygulama yan klasörde olmalı (`../defterim`).
+Elle yazılan her şey `src/` içindedir, gerisi üretilir. Gerekenler: Node, git, ffmpeg. Fransızca uygulama yan klasörde ya da masaüstünde olmalı (`defterim`), başka yerdeyse yolu `DEFTERIM` ortam değişkenine yazılır.
 
 1. Metni düzelt: `src/course.js`, `src/lessons.js`, `src/words.txt`. **Sırayı bozma:** ilerleme sıraya göre kayıtlıdır. Yerinde düzelt, yeniyi sona ekle.
 2. `src/version.json` içindeki sayıyı bir artır.
