@@ -1,0 +1,18 @@
+// what the signature says in different years, and when New Year passes while the app is open: node test/year.js .   (silent)
+const http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process'), os = require('os');
+const R = process.argv[2] || '.', T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2' }, z = ms => new Promise(r => setTimeout(r, ms));
+http.createServer((q, r) => { const f = path.join(R, decodeURIComponent(q.url.split('?')[0]).slice(1) || 'index.html'); if (!fs.existsSync(f) || !fs.statSync(f).isFile()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(8146, '127.0.0.1');
+(async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ku-year-')), b = cp.spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=9390', '--user-data-dir=' + dir, '--no-first-run', '--mute-audio', 'about:blank'], { stdio: 'ignore' });
+  let ws; for (let k = 0; k < 60 && !ws; k++) { await z(250); try { ws = (await (await fetch('http://127.0.0.1:9390/json')).json()).find(x => x.type === 'page').webSocketDebuggerUrl; } catch (e) {} }
+  const s = new WebSocket(ws); await new Promise(r => { s.onopen = r; }); let n = 0; const P = {}; s.onmessage = m => { const d = JSON.parse(m.data); if (d.id) P[d.id](d); };
+  const c = (method, params = {}) => new Promise(r => { P[++n] = r; s.send(JSON.stringify({ id: n, method, params })); }), ev = async x => (await c('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true })).result.result.value;
+  await c('Page.enable'); await c('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  const now = Date.now(); await c('Page.addScriptToEvaluateOnNewDocument', { source: `{const D=Date;let off=0;const m=/at=(\\d+)/.exec(location.search);if(m)off=+m[1]-D.now();window.jump=t=>{off=t-D.now()};window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+off)}static now(){return D.now()+off}}}` });
+  const out = []; for (const [name, d] of [['29 Dec 2026', now], ['2 Jan 2027', Date.UTC(2027, 0, 2, 9)], ['1 Mar 2030', Date.UTC(2030, 2, 1, 9)], ['5 May 2056', Date.UTC(2056, 4, 5, 9)]]) {
+    await c('Page.navigate', { url: 'http://127.0.0.1:8146/?at=' + d }); for (let k = 0; k < 60 && !(await ev('!!window.appReady')); k++) await z(200); await z(300); out.push(name + ': ' + await ev("[...document.querySelectorAll('.yr')].map(e=>e.textContent).join(' and ')")); }
+  await c('Page.navigate', { url: 'http://127.0.0.1:8146/?at=' + Date.UTC(2027, 11, 31, 12) }); for (let k = 0; k < 60 && !(await ev('!!window.appReady')); k++) await z(200); await z(300); const a = await ev("document.querySelector('.yr').textContent");
+  await ev(`jump(${Date.UTC(2028, 0, 1, 12)});document.dispatchEvent(new Event('visibilitychange'))`); await z(300); out.push('open over New Year: ' + a + ' -> ' + await ev("document.querySelector('.yr').textContent"));
+  console.log(out.join('\n')); await c('Page.navigate', { url: 'http://127.0.0.1:8146/' }); await z(3500); await ev("document.querySelector('#nav [data-tab=words]').click();document.querySelector('#s-words .sig').scrollIntoView();1"); await z(600);
+  if (process.argv[3]) fs.writeFileSync(process.argv[3], Buffer.from((await c('Page.captureScreenshot', { format: 'png' })).result.data, 'base64')); b.kill(); process.exit();
+})();

@@ -76,6 +76,9 @@ make('index.html', [
   [/(const id = 'shino' \+ n\+\+; return )`<svg[^`]*<\/svg>`/, (_, k) => k + '`' + src('shino.svg').trim() + '`'],
   ["/ !$/.test(title) ? hear(title)", "/!$/.test(title) ? hear(title)"], [/<br><small>Spelling help made from Lexique[^<]*<\/small>/, ''],
   ['function playMe() { if (!me) return;', 'function playMe() { if (!me) return; trip.quiet();'],
+  // the year in the signature: the phone's own calendar, never earlier than 2027. Fits a French version with or without it
+  [/ · (?:est\. 2026|© <span class="yr">2027<\/span>)<br>/g, ' · © <span class="yr">2027</span><br>'],
+  [/(const greet = \(\) => \{ const h = new Date\(\)\.getHours\(\);)(?: \$\$\('\.yr'\)\.forEach\(e => \{[^}]*\}\);)?/, (_, g) => g + " $$('.yr').forEach(e => { e.textContent = Math.max(2027, new Date().getFullYear()); });"],
   // made to last: sync trouble is told on the opening screen too; words that live on one phone only get a quiet line and a dot
   ["set.qLang || 'en'", "set.qLang || 'tr'"],
   ["late ? [`Not synced for ${Math.floor((Date.now() - st.last) / 86400000)} days.`, 'Sync'] : null;", "late ? [`Not synced for ${Math.floor((Date.now() - st.last) / 86400000)} days.`, 'Sync'] : !on && db.words.filter(w => !/^seed\\d/.test(w.id)).length > 25 && Date.now() - (+localStorage.getItem('defterimku.filed') || 0) > 90 * 86400000 ? ['Your words are only on this phone.', 'Protect'] : null; document.body.classList.toggle('needs', !!bad);"],
