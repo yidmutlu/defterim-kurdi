@@ -1,6 +1,6 @@
 // Defterim Kurmancî — made from the French Defterim, so both stay the same app.
-//   node build.mjs            take the published Defterim (origin/main) and turn it into the Kurmancî one
-//   node build.mjs <commit>   the same, from another commit
+//   node build.mjs            from the French version it is built on now (src/base.txt)
+//   node build.mjs new        from the newest published French version, which then becomes the base
 // Only src/ is written by hand. Every change to the French app is listed below; if one no longer fits
 // a newer Defterim, the build stops and says which, instead of quietly leaving French behind.
 // After a build that changed any text, run voices.mjs for the new sounds.
@@ -9,7 +9,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const HERE = dirname(fileURLToPath(import.meta.url)), FROM = join(HERE, '..', 'defterim'), REF = process.argv[2] || 'origin/main';
+const HERE = dirname(fileURLToPath(import.meta.url)), FROM = join(HERE, '..', 'defterim'), BASE = join(HERE, 'src/base.txt'),
+  REF = process.argv[2] === 'new' ? 'origin/main' : process.argv[2] || readFileSync(BASE, 'utf8').trim();
 const git = (...a) => execFileSync('git', ['-C', FROM, ...a], { maxBuffer: 1 << 28 });
 const VERSION = JSON.parse(readFileSync(join(HERE, 'src/version.json'), 'utf8')).version;
 const FV = JSON.parse(git('show', `${REF}:version.json`)).version;
@@ -72,6 +73,18 @@ make('index.html', [
   [/(const id = 'shino' \+ n\+\+; return )`<svg[^`]*<\/svg>`/, (_, k) => k + '`' + src('shino.svg').trim() + '`'],
   ["/ !$/.test(title) ? hear(title)", "/!$/.test(title) ? hear(title)"], [/<br><small>Spelling help made from Lexique[^<]*<\/small>/, ''],
   ['function playMe() { if (!me) return;', 'function playMe() { if (!me) return; trip.quiet();'],
+  // made to last: trouble is told on the opening screen too, and nothing stays on one phone without saying so
+  ["set.qLang || 'en'", "set.qLang || 'tr'"],
+  ["late ? [`Not synced for ${Math.floor((Date.now() - st.last) / 86400000)} days.`, 'Sync'] : null;", "late ? [`Not synced for ${Math.floor((Date.now() - st.last) / 86400000)} days.`, 'Sync'] : !on && (db.words.length > 8 || Object.keys((db.trip || {}).d || {}).length > 2) ? ['Your words and lessons are only on this phone. If it is lost, they are too.', 'Set up sync'] : null; document.body.classList.toggle('needs', !!bad);"],
+  ["renderCloud(); renderUndo(); afterOpening(", "renderCloud(); renderUndo(); afterOpening(() => setTimeout(() => { const day = String(dayFromNow(0)); if (!document.body.classList.contains('needs') || localStorage.getItem('defterimku.told') === day) return; keep('defterimku.told', day); toast($('#warn span').textContent, $('#warn b').textContent, () => $('#warn').click()); }, 6000)); afterOpening("],
+  ['</style>', 'body.needs #nav [data-tab=words]{position:relative}body.needs #nav [data-tab=words]::after{content:"";position:absolute;top:7px;left:calc(50% + 11px);width:9px;height:9px;border-radius:9px;background:var(--no)}\n</style>'],
+  // GitHub closes old versions of its interface one day: then ask again without naming one
+  ["async function gh(method, body, path) {\n  return fetch(", "async function gh(method, body, path, plain) {\n  const answer = await fetch("],
+  ["'X-GitHub-Api-Version': '2022-11-28', ...(body ?", "...(plain ? {} : { 'X-GitHub-Api-Version': '2022-11-28' }), ...(body ?"],
+  ["    body: body ? JSON.stringify(body) : undefined\n  });\n}", "    body: body ? JSON.stringify(body) : undefined\n  });\n  return !plain && [400, 406, 410].includes(answer.status) ? gh(method, body, path, true) : answer;\n}"],
+  // a file from the French app would mix two languages
+  ["openBack(d, 'This file has', 'in this file');", "if (d.lang !== 'ku' && !confirm('This file does not look like a Kurmancî one. It may be from the French Defterim. Open it anyway?')) return; openBack(d, 'This file has', 'in this file');"],
+  ['const blob = new Blob([JSON.stringify(db, null, 1)]', "const blob = new Blob([JSON.stringify({ ...db, lang: 'ku' }, null, 1)]"],
   // voice: no phone speaks Kurmancî, so sounds come from the app's own files, then from the downloadable voice
   ["function useBuiltin() { return vReady && db.settings.voiceMode !== 'iphone' && window.FrVoice; }", 'function useBuiltin() { return vReady && window.FrVoice; }'],
   ['await FrVoice.synth(text, speed() / 0.9)', "await FrVoice.synth(text, speed() / 0.9, db.settings.voiceMode === 'iphone' ? 1 : 0)"],
@@ -132,5 +145,6 @@ if (existsSync(join(HERE, 'src/audio-mb.txt'))) put('trip/trip.js', readFileSync
 for (const f of ['index.html', 'learn.js', 'trip/trip.js', 'manifest.json']) readFileSync(join(HERE, f), 'utf8').split('\n').forEach((l, i) => {
   const m = /.{0,40}(French|Bonjour|\bOui\b|On y va|fatigué|Il a l|Bravo !|🇫🇷|voudrais|Annecy).{0,40}/.exec(l); if (m && !/^\s*\/\//.test(l) && !/renderVoices|voiceHelp|No French voice|Spoken Content/.test(l)) errors.push(`${f}:${i + 1}: French left: ${m[0]}`);
 });
+if (!errors.length && process.argv[2]) writeFileSync(BASE, git('rev-parse', REF).toString().trim() + '\n');
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`Defterim Kurmancî ${VERSION}, from Defterim ${FV} (${git('rev-parse', '--short', REF).toString().trim()})`);

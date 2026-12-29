@@ -18,4 +18,11 @@ for (const k of ['words', 'phrases']) for (const [n, t] of L[k]) { const r = t.s
 for (const [n, t, m] of L.dialogues) { if (t.split('\n').some(l => l.split('|').length !== 3) || m.split('\n').some(l => l.split('|').length !== 4)) say(n, 'parts'); }
 for (const [n, , m] of L.grammar) for (const l of m.split('\n')) { const r = l.split('|'); if (r.length !== 4 || !r[0].includes('___') || new Set(r).size < 4) say(n, l); }
 for (const [n, t] of L.verbs) for (const l of t.split('\n')) { const r = l.split('|'); if (r.length !== 5 || r[2].split(',').length !== 5 || (r[4] === 'i' && r[3].split(',').length !== 5)) say(n, l); }
+// Progress is saved by place (city, stop, number of the line; topic number), so places never move once published: correct a text in place, add only at the end.
+import { writeFileSync, existsSync } from 'node:fs';
+const LOCK = new URL('src/places.json', import.meta.url), now = { trip: T.raw.map(r => { const l = r.split('\n'); return [l[0].slice(2).split('|')[0], ...l.filter(x => x.startsWith('= ')).map((x, i) => x.slice(2).split(' ; ').map(w => w.split('|')[0]))]; }), ...Object.fromEntries(['words', 'phrases', 'dialogues', 'verbs', 'grammar'].map(k => [k, L[k].map(u => [u[0], k === 'words' || k === 'phrases' ? u[1].split('\n').length : 0])])) };
+if (process.argv[2] === 'publish' || !existsSync(LOCK)) { if (!bad.length) writeFileSync(LOCK, JSON.stringify(now)); }
+else { const was = JSON.parse(readFileSync(LOCK, 'utf8'));
+  was.trip.forEach((c, i) => { const n = now.trip[i]; if (!n || n[0] !== c[0]) return say('MOVED: city', c[0]); c.slice(1).forEach((ws, s) => { const a = n[s + 1] || []; const moved = ws.filter((w, j) => a[j] !== w && a.includes(w)); if (moved.length || a.length < ws.length) say('MOVED:', c[0], 'stop', s + 1, moved.join()); }); });
+  for (const k of ['words', 'phrases', 'dialogues', 'verbs', 'grammar']) was[k].forEach(([n, c], i) => { const at = now[k].findIndex(x => x[0] === n); if (at >= 0 && at !== i || !now[k][i] || now[k][i][1] < c) say('MOVED:', k, n); }); }
 console.log(count); console.log('no meaning on tap:', Object.keys(miss).join(' ') || 'none'); console.log(bad.join('\n') || 'all fine'); if (bad.length) process.exit(1);
