@@ -73,15 +73,18 @@ make('index.html', [
   [/(const id = 'shino' \+ n\+\+; return )`<svg[^`]*<\/svg>`/, (_, k) => k + '`' + src('shino.svg').trim() + '`'],
   ["/ !$/.test(title) ? hear(title)", "/!$/.test(title) ? hear(title)"], [/<br><small>Spelling help made from Lexique[^<]*<\/small>/, ''],
   ['function playMe() { if (!me) return;', 'function playMe() { if (!me) return; trip.quiet();'],
-  // made to last: trouble is told on the opening screen too, and nothing stays on one phone without saying so
+  // made to last: sync trouble is told on the opening screen too; words that live on one phone only get a quiet line and a dot
   ["set.qLang || 'en'", "set.qLang || 'tr'"],
-  ["late ? [`Not synced for ${Math.floor((Date.now() - st.last) / 86400000)} days.`, 'Sync'] : null;", "late ? [`Not synced for ${Math.floor((Date.now() - st.last) / 86400000)} days.`, 'Sync'] : !on && (db.words.length > 8 || Object.keys((db.trip || {}).d || {}).length > 2) ? ['Your words and lessons are only on this phone. If it is lost, they are too.', 'Set up sync'] : null; document.body.classList.toggle('needs', !!bad);"],
-  ["renderCloud(); renderUndo(); afterOpening(", "renderCloud(); renderUndo(); afterOpening(() => setTimeout(() => { const day = String(dayFromNow(0)); if (!document.body.classList.contains('needs') || localStorage.getItem('defterimku.told') === day) return; keep('defterimku.told', day); toast($('#warn span').textContent, $('#warn b').textContent, () => $('#warn').click()); }, 6000)); afterOpening("],
+  ["late ? [`Not synced for ${Math.floor((Date.now() - st.last) / 86400000)} days.`, 'Sync'] : null;", "late ? [`Not synced for ${Math.floor((Date.now() - st.last) / 86400000)} days.`, 'Sync'] : !on && db.words.filter(w => !/^seed\\d/.test(w.id)).length > 25 && Date.now() - (+localStorage.getItem('defterimku.filed') || 0) > 90 * 86400000 ? ['Your words are only on this phone.', 'Protect'] : null; document.body.classList.toggle('needs', !!bad);"],
+  ["renderCloud(); renderUndo(); afterOpening(", "renderCloud(); renderUndo(); afterOpening(() => setTimeout(() => { const day = String(dayFromNow(0)); if (!document.body.classList.contains('needs') || !cloudToken() && !saveFailed || localStorage.getItem('defterimku.told') === day) return; keep('defterimku.told', day); toast($('#warn span').textContent, $('#warn b').textContent, () => $('#warn').click()); }, 6000)); afterOpening("],
   ['</style>', 'body.needs #nav [data-tab=words]{position:relative}body.needs #nav [data-tab=words]::after{content:"";position:absolute;top:7px;left:calc(50% + 11px);width:9px;height:9px;border-radius:9px;background:var(--no)}\n</style>'],
-  // GitHub closes old versions of its interface one day: then ask again without naming one
-  ["async function gh(method, body, path) {\n  return fetch(", "async function gh(method, body, path, plain) {\n  const answer = await fetch("],
-  ["'X-GitHub-Api-Version': '2022-11-28', ...(body ?", "...(plain ? {} : { 'X-GitHub-Api-Version': '2022-11-28' }), ...(body ?"],
-  ["    body: body ? JSON.stringify(body) : undefined\n  });\n}", "    body: body ? JSON.stringify(body) : undefined\n  });\n  return !plain && [400, 406, 410].includes(answer.status) ? gh(method, body, path, true) : answer;\n}"],
+  // GitHub retires every dated version of its interface after a few years: name none, so sync outlives them
+  ["'X-GitHub-Api-Version': '2022-11-28', ...(body ?", "...(body ?"], ["async function gh(method, body, path) {", "async function gh(method, body, path) { // no interface version is named on purpose: GitHub retires each one, and sync must outlive them"],
+  // a saved file keeps the reminder quiet for three months
+  ["const file = new File([blob], name, { type: 'application/json' });", "const file = new File([blob], name, { type: 'application/json' }), filed = () => { keep('defterimku.filed', Date.now()); renderCloud(); };"],
+  ["title: 'Defterim backup' }); return; }", "title: 'Defterim Kurmancî backup' }); filed(); return; }"], ["a.download = name; a.click();", "a.download = name; a.click(); filed();"],
+  // a full phone: new words come before the copy kept for undoing a step back
+  ["{ localStorage.removeItem(COPY); ok = keep(KEY, t); }", "{ localStorage.removeItem(COPY); ok = keep(KEY, t); if (!ok) { localStorage.removeItem(BEFORE); ok = keep(KEY, t); } }"],
   // a file from the French app would mix two languages
   ["openBack(d, 'This file has', 'in this file');", "if (d.lang !== 'ku' && !confirm('This file does not look like a Kurmancî one. It may be from the French Defterim. Open it anyway?')) return; openBack(d, 'This file has', 'in this file');"],
   ['const blob = new Blob([JSON.stringify(db, null, 1)]', "const blob = new Blob([JSON.stringify({ ...db, lang: 'ku' }, null, 1)]"],

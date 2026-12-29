@@ -10,7 +10,7 @@
 <meta name="author" content="yid">
 <meta name="theme-color" content="#161616">
 <link rel="preload" href="fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="apple-touch-icon" href="icon-180.png?v=5">
+<link rel="apple-touch-icon" href="icon-180.png?v=6">
 <link rel="manifest" href="manifest.json">
 <title>Defterim Kurmancî</title>
 <!--
@@ -323,7 +323,7 @@ nav button.on svg{transform:scale(1.08)}
 #cta,#lbGo,#lbNot{display:none!important}
 body.needs #nav [data-tab=words]{position:relative}body.needs #nav [data-tab=words]::after{content:"";position:absolute;top:7px;left:calc(50% + 11px);width:9px;height:9px;border-radius:9px;background:var(--no)}
 </style>
-<link rel="stylesheet" href="trip/trip.css?v=5">
+<link rel="stylesheet" href="trip/trip.css?v=6">
 </head>
 <body data-tab="words">
 <div id="boot" aria-hidden="true"></div>
@@ -649,14 +649,14 @@ window.shinoWink = (c, t = 0) => { // c: the box around the drawing
 <div class="toast" id="toast"></div>
 <div id="upp" role="status"><i></i><span></span></div>
 
-<script src="voice/engine.js?v=5"></script>
-<script src="lessons.js?v=5"></script>
-<script src="learn.js?v=5"></script>
-<script src="trip/course.js?v=5"></script>
-<script src="trip/words.js?v=5"></script>
-<script src="trip/art.js?v=5"></script>
-<script src="trip/sounds.js?v=5"></script>
-<script src="trip/trip.js?v=5"></script>
+<script src="voice/engine.js?v=6"></script>
+<script src="lessons.js?v=6"></script>
+<script src="learn.js?v=6"></script>
+<script src="trip/course.js?v=6"></script>
+<script src="trip/words.js?v=6"></script>
+<script src="trip/art.js?v=6"></script>
+<script src="trip/sounds.js?v=6"></script>
+<script src="trip/trip.js?v=6"></script>
 <script>
 /* Defterim — made by yid */
 (() => {
@@ -710,7 +710,7 @@ function load() {
 }
 function write() { // the only place that saves the notebook
   const t = JSON.stringify(db); let ok = keep(KEY, t);
-  if (!ok) { localStorage.removeItem(COPY); ok = keep(KEY, t); } // room for the notebook comes before the spare copy
+  if (!ok) { localStorage.removeItem(COPY); ok = keep(KEY, t); if (!ok) { localStorage.removeItem(BEFORE); ok = keep(KEY, t); } } // room for the notebook comes before the spare copy
   if (ok) { stored = t; if (db.words.length && localStorage.getItem(COPY) === null) keep(COPY, t); } // never without a spare copy for long
   if (saveFailed === ok) { saveFailed = !ok; renderCloud(); }
   return ok;
@@ -1429,9 +1429,9 @@ $('#bulkGo').onclick = () => {
 $('#exp').onclick = async () => {
   const name = `defterim-kurmanci-backup-${new Date().toISOString().slice(0, 10)}.json`;
   const blob = new Blob([JSON.stringify({ ...db, lang: 'ku' }, null, 1)], { type: 'application/json' });
-  const file = new File([blob], name, { type: 'application/json' });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Defterim backup' }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  const file = new File([blob], name, { type: 'application/json' }), filed = () => { keep('defterimku.filed', Date.now()); renderCloud(); };
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Defterim Kurmancî backup' }); filed(); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); filed(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
 // Two honest choices, and a way out: add what is missing, or go back. Leaving changes nothing.
 function openBack(d, title, when) {
@@ -1554,7 +1554,7 @@ requestAnimationFrame(placeNav);
 // ---------- updates ----------
 // Every open (and every return to the app) asks the site which version is newest.
 // If it is newer than this one, the stored copy is replaced and the app reloads itself.
-const VERSION = 5;
+const VERSION = 6;
 $$('.ver').forEach(e => e.textContent = 'version ' + VERSION);
 window.appBusy = () => !!document.querySelector('.sheet.on') || !$('#tl').hidden || !$('#s-lesson').hidden || vDownloading || !!($('#bulk').value.trim() || $('#cbToken').value) || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')
   || mode === 'cards' && seen > 0 || mode === 'write' && wi > 0 || mode === 'quiz' && (qi > 0 || qLock); // typing, a lesson, a round: an update waits for these
@@ -1604,13 +1604,12 @@ function cloudDirty() { // a quarter of a minute after your last change, two min
 }
 function b64encode(str) { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
 function b64decode(b64) { const s = atob(b64.replace(/\s/g, '')), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return new TextDecoder().decode(b); }
-async function gh(method, body, path, plain) {
-  const answer = await fetch(`https://api.github.com/repos/${CLOUD_REPO}/${path || 'contents/' + CLOUD_FILE}`, {
+async function gh(method, body, path) { // no interface version is named on purpose: GitHub retires each one, and sync must outlive them
+  return fetch(`https://api.github.com/repos/${CLOUD_REPO}/${path || 'contents/' + CLOUD_FILE}`, {
     method, cache: 'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined,
-    headers: { Authorization: 'Bearer ' + cloudToken(), Accept: 'application/vnd.github+json', ...(plain ? {} : { 'X-GitHub-Api-Version': '2022-11-28' }), ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { Authorization: 'Bearer ' + cloudToken(), Accept: 'application/vnd.github+json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined
   });
-  return !plain && [400, 406, 410].includes(answer.status) ? gh(method, body, path, true) : answer;
 }
 async function whyNot(r) { // auth: the token; slow: GitHub wants a pause; net: anything that passes by itself
   let m = ''; try { m = (await r.json()).message || ''; } catch (e) {}
@@ -1729,7 +1728,7 @@ function renderCloud(busy) {
     else { cls = 'wait'; txt = 'Ready'; }
   }
   el.className = 'cbst ' + cls; el.textContent = txt;
-  const late = on && st.dirty && st.last && Date.now() - st.last > 3 * 86400000, bad = saveFailed ? ['This phone is out of space. Your latest changes are not saved here.', 'Help'] : on && st.err === 'auth' ? ['Sync has stopped: GitHub no longer accepts your token. Your words are safe here.', 'Fix'] : late ? [`Not synced for ${Math.floor((Date.now() - st.last) / 86400000)} days.`, 'Sync'] : !on && (db.words.length > 8 || Object.keys((db.trip || {}).d || {}).length > 2) ? ['Your words and lessons are only on this phone. If it is lost, they are too.', 'Set up sync'] : null; document.body.classList.toggle('needs', !!bad);
+  const late = on && st.dirty && st.last && Date.now() - st.last > 3 * 86400000, bad = saveFailed ? ['This phone is out of space. Your latest changes are not saved here.', 'Help'] : on && st.err === 'auth' ? ['Sync has stopped: GitHub no longer accepts your token. Your words are safe here.', 'Fix'] : late ? [`Not synced for ${Math.floor((Date.now() - st.last) / 86400000)} days.`, 'Sync'] : !on && db.words.filter(w => !/^seed\d/.test(w.id)).length > 25 && Date.now() - (+localStorage.getItem('defterimku.filed') || 0) > 90 * 86400000 ? ['Your words are only on this phone.', 'Protect'] : null; document.body.classList.toggle('needs', !!bad);
   const w = $('#warn'); w.hidden = !bad; if (bad) w.innerHTML = `<span>${esc(bad[0])}</span><b>${bad[1]}</b>`; w.dataset.do = saveFailed ? 'space' : late && st.err !== 'auth' ? 'sync' : 'fix';
   const b = $('#syB'); b.className = 'icon sy ' + (saveFailed ? 'err' : cls); b.setAttribute('aria-label', 'Sync: ' + txt);
 }
@@ -1777,7 +1776,7 @@ addEventListener('online', () => { renderCloud(); cloudSync(); });
 addEventListener('offline', () => renderCloud());
 setInterval(() => { if (!$('#s-more').hidden) renderCloud(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (document.hidden && cloudToken() && syncState().dirty) cloudSync(); }); // leaving: what you just did goes now
-renderCloud(); renderUndo(); afterOpening(() => setTimeout(() => { const day = String(dayFromNow(0)); if (!document.body.classList.contains('needs') || localStorage.getItem('defterimku.told') === day) return; keep('defterimku.told', day); toast($('#warn span').textContent, $('#warn b').textContent, () => $('#warn').click()); }, 6000)); afterOpening(() => setTimeout(() => { cloudSync(); if (rescued) toast(rescued); }, 600));
+renderCloud(); renderUndo(); afterOpening(() => setTimeout(() => { const day = String(dayFromNow(0)); if (!document.body.classList.contains('needs') || !cloudToken() && !saveFailed || localStorage.getItem('defterimku.told') === day) return; keep('defterimku.told', day); toast($('#warn span').textContent, $('#warn b').textContent, () => $('#warn').click()); }, 6000)); afterOpening(() => setTimeout(() => { cloudSync(); if (rescued) toast(rescued); }, 600));
 afterOpening(() => setTimeout(() => { if (db.words.length && stored && !saveFailed && stored !== localStorage.getItem(COPY)) keep(COPY, stored); }, 700)); // the spare copy: how the notebook was at this opening
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const had = !!navigator.serviceWorker.controller;

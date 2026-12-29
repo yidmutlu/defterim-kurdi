@@ -19,4 +19,4 @@ Elle yazılan her şey `src/` içindedir, gerisi üretilir. Gerekenler: Node, gi
 4. Yayınlamadan hemen önce `node check.mjs publish`, sonra commit ve push.
 
 Fransızca uygulamanın yeniliklerini almak: `node build.mjs new`. Uymayan bir yer varsa durur ve söyler.
-Dersleri kendi kendine oynatan deneme: `test/play.js`. Lisanslar: `LICENSES.txt` (ses ticari kullanıma kapalı).
+Denemeler (sessizdir): dersleri oynatan `test/play.js`, uzun yıllar için `node test/longlife.js .`, senkron için `node test/synctest.js .` (GitHub taklit edilir). Lisanslar: `LICENSES.txt` (ses ticari kullanıma kapalı).

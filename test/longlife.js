@@ -1,0 +1,25 @@
+// a lifetime in one minute: thousands of words, years of days, dates far ahead, an expired token, a wiped notebook
+const http = require('http'), fs = require('fs'), path = require('path'), cp = require('child_process'), os = require('os');
+const R = process.argv[2], T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain', '.mp3': 'audio/mpeg' };
+http.createServer((q, r) => { const f = path.join(R, decodeURIComponent(q.url.split('?')[0]).slice(1) || 'index.html'); if (!fs.existsSync(f) || !fs.statSync(f).isFile()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(8145, '127.0.0.1');
+const z = ms => new Promise(r => setTimeout(r, ms));
+async function run(i, name, words, years, ahead) {
+  const port = 9370 + i, b = cp.spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + fs.mkdtempSync(path.join(os.tmpdir(), 'chr-')), '--no-first-run', '--mute-audio', 'about:blank'], { stdio: 'ignore' });
+  let ws; for (let k = 0; k < 60 && !ws; k++) { await z(250); try { ws = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x => x.type === 'page').webSocketDebuggerUrl; } catch (e) {} }
+  const s = new WebSocket(ws); await new Promise(r => { s.onopen = r; }); let n = 0; const P = {}, errs = []; s.onmessage = m => { const d = JSON.parse(m.data); if (d.id) P[d.id](d); else if (d.method === 'Runtime.exceptionThrown') errs.push((d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text).slice(0, 200)); };
+  const c = (method, params = {}) => new Promise(r => { P[++n] = r; s.send(JSON.stringify({ id: n, method, params })); });
+  const ev = async x => { const r = await c('Runtime.evaluate', { expression: `(async()=>{const $=s=>document.querySelector(s),z=ms=>new Promise(r=>setTimeout(r,ms));${x}})()`, awaitPromise: true, returnByValue: true }); return r.result.exceptionDetails ? 'ERR ' + (r.result.exceptionDetails.exception?.description || '') : r.result.result.value; };
+  await c('Runtime.enable'); await c('Page.enable'); await c('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
+  if (ahead) await c('Page.addScriptToEvaluateOnNewDocument', { source: `{const D=Date,off=${ahead}*365.25*864e5;window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+off)}static now(){return D.now()+off}}}` });
+  await c('Page.navigate', { url: 'http://127.0.0.1:8145/' }); await z(600); for (let k = 0; k < 80 && !(await ev("return !!window.appReady&&document.readyState==='complete'&&!$('#boot .cat')")); k++) await z(250);
+  await ev(`const K='defterimku.v1',d=JSON.parse(localStorage[K]),now=Date.now();for(let i=0;i<${words};i++)d.words.push({id:'w'+i+Math.random().toString(36).slice(2,7),fr:'peyva nimûne '+i,en:'',tr:'örnek kelime numara '+i,ex:i%3?'':'Ev hevokeke kurt e bi peyva '+i+'.',note:'',list:'List '+i%12,level:i%6,star:false,created:now-i*4e7,mod:now-i*1e5,due:now-(i%50)*864e5});
+d.trip={d:{},miss:{},ok:{},rev:{},days:{}};for(let i=0;i<${years}*365;i++){const x=new Date(now-i*864e5),k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');d.trip.days[k]={by:{abcde:{xp:30,l:2,p:1},fghij:{xp:15,l:1}}}}
+try{localStorage[K]=JSON.stringify(d)}catch(e){return 'cannot hold it'}return 1`);
+  await c('Page.reload'); await z(600); for (let k = 0; k < 80 && !(await ev("return !!window.appReady&&document.readyState==='complete'&&!$('#boot .cat')")); k++) await z(250); await z(900);
+  const r = await ev(`const K='defterimku.v1',o={};o.words=JSON.parse(localStorage[K]).words.length;o.mb=+(localStorage[K].length/1e6).toFixed(2);o.shown=$('#sTotal').textContent;
+let t=performance.now();$('#nav [data-tab=words]').click();$('#fab').click();$('#eFr').value='temen';$('#eTr').value='ömür';$('#eSave').click();o.saveMs=Math.round(performance.now()-t);await z(300);o.saved=JSON.parse(localStorage[K]).words.some(w=>w.fr==='temen');
+t=performance.now();$('#q').value='nimune 77';$('#q').dispatchEvent(new Event('input'));o.searchMs=Math.round(performance.now()-t);o.found=document.querySelectorAll('#list .item').length;$('#q').value='';$('#q').dispatchEvent(new Event('input'));
+$('#nav [data-tab=learn]').click();await z(300);o.streak=$('.tbar b')?.textContent;t=performance.now();$('[data-pass]').click();o.passportMs=Math.round(performance.now()-t);o.words2=JSON.parse(localStorage[K]).words.length;o.spare=localStorage[K+'.copy']!=null;o.warn=$('#warn').hidden?'':$('#warn').textContent;o.year=new Date().getFullYear();return o`);
+  console.log(name, JSON.stringify(r), errs.slice(0, 2)); b.kill();
+}
+Promise.all([run(0, '2 bin kelime, 2 yıl', 2000, 2, 0), run(1, '7 bin kelime, 10 yıl', 7000, 10, 0), run(2, '15 bin kelime, 20 yıl', 15000, 20, 0), run(3, 'yıl 2056, 5 bin kelime', 5000, 20, 30)]).then(() => process.exit());
