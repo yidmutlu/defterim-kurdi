@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
+import { built } from './src/built.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), FROM = [process.env.DEFTERIM, join(HERE, '..', 'defterim'), join(homedir(), 'Desktop', 'defterim')].find(p => p && existsSync(join(p, '.git'))), // the French app: beside this folder, or on the desktop
   BASE = join(HERE, 'src/base.txt'),
@@ -20,7 +21,9 @@ const FV = JSON.parse(git('show', `${REF}:version.json`)).version;
 const src = f => readFileSync(join(HERE, 'src', f), 'utf8').replace(/\r\n/g, '\n');
 const errors = [], put = (f, s) => { mkdirSync(dirname(join(HERE, f)), { recursive: true }); writeFileSync(join(HERE, f), s); };
 
-function make(file, list) {
+const own = f => built.filter(x => x[0] === f).map(x => [x[1], x[2].replace('voiced: () => true', 'voiced: () => vReady')]); // hearing the sentence you are putting together (in the French app from version 40)
+function make(file, more) {
+  const list = [...own(file), ...more];
   let s = git('show', `${REF}:${file}`).toString('utf8').replace(/\r\n/g, '\n');
   for (const [from, to] of [...list, ...EVERYWHERE]) {
     const must = list.some(x => x[0] === from), hit = typeof from === 'string' ? s.includes(from) : s.search(from) >= 0;
