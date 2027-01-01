@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import { built } from './src/built.mjs';
+import { more as practice, leaveOld } from './src/practice.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), FROM = [process.env.DEFTERIM, join(HERE, '..', 'defterim'), join(homedir(), 'Desktop', 'defterim')].find(p => p && existsSync(join(p, '.git'))), // the French app: beside this folder, or on the desktop
   BASE = join(HERE, 'src/base.txt'),
@@ -23,7 +24,7 @@ const errors = [], put = (f, s) => { mkdirSync(dirname(join(HERE, f)), { recursi
 
 const own = f => built.filter(x => x[0] === f).map(x => [x[1], x[2].replace('voiced: () => true', 'voiced: () => vReady')]); // hearing the sentence you are putting together (in the French app from version 40)
 function make(file, more) {
-  const list = [...own(file), ...more];
+  const list = [...own(file), ...more, ...practice.concat(leaveOld).filter(x => x[0] === file).map(x => [x[1], x[2]])]; // why an answer was wrong, and the Train page (in the French app from version 41)
   let s = git('show', `${REF}:${file}`).toString('utf8').replace(/\r\n/g, '\n');
   for (const [from, to] of [...list, ...EVERYWHERE]) {
     const must = list.some(x => x[0] === from), hit = typeof from === 'string' ? s.includes(from) : s.search(from) >= 0;
@@ -148,7 +149,7 @@ make('trip/art.js', []); make('trip/trip.css', []);
 for (const f of git('ls-tree', '-r', '--name-only', REF).toString().split('\n')) // the rest is the same in both apps
   if (/^(fonts|trip\/font)\//.test(f) || /^voice\/(ort|piper)/.test(f)) { const p = join(HERE, f); mkdirSync(dirname(p), { recursive: true }); if (!existsSync(p)) writeFileSync(p, git('show', `${REF}:${f}`)); }
 
-put('lessons.js', src('lessons.js')); put('spell.js', src('spell.js')); put('trip/course.js', src('course.js'));
+put('trip/more.js', src('practice.js')); put('trip/rules.js', src('rules.js')); put('lessons.js', src('lessons.js')); put('spell.js', src('spell.js')); put('trip/course.js', src('course.js'));
 put('trip/words.js', '// Meanings shown when a word is tapped.\nwindow.TRIP_WORDS = ' + JSON.stringify(src('words.txt').trim().split(';').map(x => x.trim()).join(';')) + ';\n');
 put('version.json', `{ "version": ${VERSION} }\n`);
 if (!existsSync(join(HERE, 'trip/sounds.js')) || /w\|bonjour/.test(readFileSync(join(HERE, 'trip/sounds.js'), 'utf8'))) put('trip/sounds.js', 'window.TRIP_SOUNDS={};\n');

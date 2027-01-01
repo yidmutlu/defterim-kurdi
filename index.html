@@ -10,7 +10,7 @@
 <meta name="author" content="yid">
 <meta name="theme-color" content="#161616">
 <link rel="preload" href="fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="apple-touch-icon" href="icon-180.png?v=8">
+<link rel="apple-touch-icon" href="icon-180.png?v=9">
 <link rel="manifest" href="manifest.json">
 <title>Defterim Kurmancî</title>
 <!--
@@ -324,7 +324,7 @@ nav button.on svg{transform:scale(1.08)}
 #cta,#lbGo,#lbNot{display:none!important}
 body.needs #nav [data-tab=words]{position:relative}body.needs #nav [data-tab=words]::after{content:"";position:absolute;top:7px;left:calc(50% + 11px);width:9px;height:9px;border-radius:9px;background:var(--no)}
 </style>
-<link rel="stylesheet" href="trip/trip.css?v=8">
+<link rel="stylesheet" href="trip/trip.css?v=9">
 </head>
 <body data-tab="words">
 <div id="boot" aria-hidden="true"></div>
@@ -650,14 +650,16 @@ window.shinoWink = (c, t = 0) => { // c: the box around the drawing
 <div class="toast" id="toast"></div>
 <div id="upp" role="status"><i></i><span></span></div>
 
-<script src="voice/engine.js?v=8"></script>
-<script src="lessons.js?v=8"></script>
-<script src="learn.js?v=8"></script>
-<script src="trip/course.js?v=8"></script>
-<script src="trip/words.js?v=8"></script>
-<script src="trip/art.js?v=8"></script>
-<script src="trip/sounds.js?v=8"></script>
-<script src="trip/trip.js?v=8"></script>
+<script src="voice/engine.js?v=9"></script>
+<script src="lessons.js?v=9"></script>
+<script src="learn.js?v=9"></script>
+<script src="trip/course.js?v=9"></script>
+<script src="trip/words.js?v=9"></script>
+<script src="trip/art.js?v=9"></script>
+<script src="trip/sounds.js?v=9"></script>
+<script src="trip/rules.js?v=9"></script>
+<script src="trip/more.js?v=9"></script>
+<script src="trip/trip.js?v=9"></script>
 <script>
 /* Defterim — made by yid */
 (() => {
@@ -1540,7 +1542,7 @@ const learnApi = {
     if (db.words.some(w => sameWord(w, nw))) return false;
     db.words.push({ id: uid(), ...nw, ex: '', note: '', list, level: 0, star: false, created: Date.now() }); if (!many) { save(); renderList(); } return true;
   },
-  silent: silentWavUrl
+  silent: silentWavUrl, verbs: () => lessons.allVerbs(), leave: () => { if (keepAlive) keepAlive.pause(); }, why: (c, given) => trip.line(trip.why(c, given))
 };
 const lessons = window.Learn(learnApi), trip = window.Trip(learnApi);
 const learn = { home(first) {
@@ -1556,7 +1558,7 @@ requestAnimationFrame(placeNav);
 // ---------- updates ----------
 // Every open (and every return to the app) asks the site which version is newest.
 // If it is newer than this one, the stored copy is replaced and the app reloads itself.
-const VERSION = 8;
+const VERSION = 9;
 $$('.ver').forEach(e => e.textContent = 'version ' + VERSION);
 window.appBusy = () => !!document.querySelector('.sheet.on') || !$('#tl').hidden || !$('#s-lesson').hidden || vDownloading || !!($('#bulk').value.trim() || $('#cbToken').value) || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')
   || mode === 'cards' && seen > 0 || mode === 'write' && wi > 0 || mode === 'quiz' && (qi > 0 || qLock); // typing, a lesson, a round: an update waits for these
